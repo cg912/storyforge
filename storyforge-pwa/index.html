@@ -1,0 +1,2715 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="galaxy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StoryForge Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+    :root {
+      --bg: #070811;
+      --bg-gradient:
+        radial-gradient(ellipse at 18% 15%, rgba(124, 77, 255, 0.24) 0%, transparent 48%),
+        radial-gradient(ellipse at 82% 25%, rgba(236, 72, 153, 0.16) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 88%, rgba(56, 189, 248, 0.18) 0%, transparent 52%),
+        radial-gradient(circle at center, #0e1024 0%, #06070e 100%);
+      --panel: rgba(15, 17, 30, 0.80);
+      --card: rgba(10, 12, 22, 0.85);
+      --input-bg: rgba(7, 8, 16, 0.90);
+      --border: rgba(168, 148, 255, 0.16);
+      --text: #eef0fa;
+      --story-text: #eaecf8;
+      --muted: #9499b8;
+      --accent: #9b7bff;
+      --accent-glow: rgba(155, 123, 255, 0.32);
+      --accent-hover: #8360f7;
+      --danger: #e05263;
+      --success: #38b87c;
+    }
+
+    /* Theme: Obsidian Violet */
+    [data-theme="obsidian"] {
+      --bg: #0f1016;
+      --bg-gradient: radial-gradient(circle at top right, #1b182c 0%, #0f1016 55%);
+      --panel: rgba(24, 26, 36, 0.88);
+      --card: #13151e;
+      --input-bg: #0c0d13;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #eceef4;
+      --story-text: #e6e8f0;
+      --muted: #8e95a8;
+      --accent: #8b6eff;
+      --accent-glow: rgba(139, 110, 255, 0.25);
+      --accent-hover: #7656f5;
+    }
+
+    /* Theme: Midnight Ink */
+    [data-theme="midnight"] {
+      --bg: #0b111a;
+      --bg-gradient: radial-gradient(circle at top right, #132238 0%, #0b111a 60%);
+      --panel: rgba(17, 25, 38, 0.9);
+      --card: #0e1623;
+      --input-bg: #090e17;
+      --accent: #4da3ff;
+      --accent-glow: rgba(77, 163, 255, 0.22);
+      --accent-hover: #338ef0;
+    }
+
+    /* Theme: Warm Parchment (Light Mode) */
+    [data-theme="parchment"] {
+      --bg: #f3efe6;
+      --bg-gradient: linear-gradient(180deg, #f7f3eb 0%, #ebe4d5 100%);
+      --panel: rgba(255, 252, 245, 0.92);
+      --card: #f7f3e8;
+      --input-bg: #ffffff;
+      --border: rgba(65, 50, 35, 0.14);
+      --text: #2c241d;
+      --story-text: #221b15;
+      --muted: #786b5e;
+      --accent: #9c5a2b;
+      --accent-glow: rgba(156, 90, 43, 0.18);
+      --accent-hover: #82481f;
+    }
+
+    /* Theme: Emerald Forest */
+    [data-theme="forest"] {
+      --bg: #0d1412;
+      --bg-gradient: radial-gradient(circle at top right, #152922 0%, #0d1412 60%);
+      --panel: rgba(19, 30, 26, 0.9);
+      --card: #101b17;
+      --input-bg: #09100e;
+      --accent: #3ecf8e;
+      --accent-glow: rgba(62, 207, 142, 0.22);
+      --accent-hover: #2eb87a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 14px 18px 28px;
+      line-height: 1.55;
+      text-align: left;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Galaxy Starfield Layers */
+    .galaxy-stars, .galaxy-stars-2 {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    [data-theme="galaxy"] .galaxy-stars,
+    [data-theme="galaxy"] .galaxy-stars-2 {
+      display: block;
+    }
+    .galaxy-stars {
+      background-image:
+        radial-gradient(1.5px 1.5px at 8% 14%, rgba(255, 255, 255, 0.95) 50%, transparent 100%),
+        radial-gradient(1px 1px at 22% 38%, rgba(210, 225, 255, 0.85) 50%, transparent 100%),
+        radial-gradient(2px 2px at 35% 12%, rgba(235, 200, 255, 0.9) 50%, transparent 100%),
+        radial-gradient(1px 1px at 48% 62%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 61% 24%, rgba(180, 230, 255, 0.9) 50%, transparent 100%),
+        radial-gradient(1px 1px at 74% 52%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 88% 18%, rgba(255, 220, 245, 0.95) 50%, transparent 100%),
+        radial-gradient(1px 1px at 92% 76%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 15% 82%, rgba(200, 220, 255, 0.85) 50%, transparent 100%),
+        radial-gradient(1px 1px at 54% 88%, rgba(255, 255, 255, 0.7) 50%, transparent 100%);
+      background-size: 520px 520px;
+      animation: twinkleSlow 9s ease-in-out infinite alternate;
+    }
+    .galaxy-stars-2 {
+      background-image:
+        radial-gradient(1px 1px at 12% 28%, rgba(255, 255, 255, 0.65) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 29% 71%, rgba(196, 181, 253, 0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 44% 19%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 67% 81%, rgba(125, 211, 252, 0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 81% 41%, rgba(255, 255, 255, 0.65) 50%, transparent 100%),
+        radial-gradient(2px 2px at 95% 63%, rgba(244, 114, 182, 0.75) 50%, transparent 100%);
+      background-size: 380px 380px;
+      animation: twinkleSlow 13s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes twinkleSlow {
+      0% { opacity: 0.55; transform: translateY(0px); }
+      100% { opacity: 1; transform: translateY(-6px); }
+    }
+
+    .topbar, .story-tabs-bar, .workspace {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      max-width: 1320px;
+      margin: 0 auto 14px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #c06cff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      color: #fff;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand span {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: block;
+      line-height: 1.1;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Multi-Story Tabs Bar */
+    .story-tabs-bar {
+      max-width: 1320px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .story-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      flex: 1;
+    }
+    .story-tab {
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .story-tab:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .story-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 3px 12px var(--accent-glow);
+    }
+    .story-tab:disabled { opacity: 0.45; cursor: not-allowed; }
+    .story-tab-title {
+      max-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .story-tab-close {
+      opacity: 0.7;
+      font-size: 0.78rem;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: transparent;
+      border: none;
+      color: inherit;
+    }
+    .story-tab-close:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.25);
+    }
+    .new-story-tab-btn {
+      background: rgba(56, 184, 124, 0.14);
+      border: 1px dashed rgba(56, 184, 124, 0.45);
+      color: var(--success);
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+    .new-story-tab-btn:hover {
+      background: rgba(56, 184, 124, 0.24);
+    }
+
+    /* Two-Column Studio Workspace */
+    .workspace {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .workspace.editor-hidden {
+      grid-template-columns: 1fr;
+      max-width: 920px;
+    }
+    .workspace.editor-hidden .sidebar-pane {
+      display: none;
+    }
+
+    /* Left Pane: Story Reader & Composer */
+    .story-pane {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+    }
+    .story-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .story-title-input {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      width: 240px;
+      max-width: 55%;
+    }
+    .story-title-input:hover, .story-title-input:focus {
+      background: var(--input-bg);
+      border-color: var(--border);
+      outline: none;
+    }
+    #storyLog {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      text-align: left;
+      color: var(--story-text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      min-height: 380px;
+      max-height: 580px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #storyLog.raw-editing {
+      white-space: pre-wrap;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.96rem;
+    }
+    #storyLog:focus {
+      border-color: var(--accent);
+    }
+    #storyLog:empty::before {
+      content: "Your story begins here. Load a preset from the top bar, set up your world and cast on the right, or start typing directly (Markdown supported: *italic*, **bold**, --- scene break)...";
+      color: var(--muted);
+      font-style: italic;
+      display: block;
+      text-align: left;
+    }
+
+    /* Rendered Markdown Typography */
+    #storyLog p { margin: 0 0 1em 0; }
+    #storyLog p:last-child { margin-bottom: 0; }
+    #storyLog h1, #storyLog h2, #storyLog h3 {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      margin: 0.9em 0 0.45em;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    #storyLog h1:first-child, #storyLog h2:first-child, #storyLog h3:first-child { margin-top: 0; }
+    #storyLog h1 { font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    #storyLog h2 { font-size: 1.18rem; }
+    #storyLog h3 { font-size: 1.05rem; color: var(--accent); }
+    #storyLog blockquote {
+      margin: 0.8em 0;
+      padding: 6px 14px;
+      border-left: 3px solid var(--accent);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-style: italic;
+      border-radius: 0 6px 6px 0;
+    }
+    #storyLog hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.4em auto;
+      width: 55%;
+    }
+    #storyLog strong { font-weight: 700; color: var(--text); }
+    #storyLog em { font-style: italic; }
+    #storyLog code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    #storyLog ul, #storyLog ol { margin: 0.6em 0 1em 1.4em; padding: 0; }
+
+    /* Composer Box */
+    .composer-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px 10px;
+    }
+    .md-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .md-btns {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .md-btn {
+      padding: 2px 7px;
+      font-size: 0.76rem;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+    }
+    .md-btn:hover:not(:disabled) {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.11);
+    }
+    .speaker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .speaker-select {
+      width: auto !important;
+      padding: 2px 8px !important;
+      font-size: 0.78rem !important;
+      border-radius: 6px !important;
+      max-width: 175px;
+    }
+    .composer-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+    }
+    #userAction {
+      width: 100%;
+      background: transparent;
+      color: var(--text);
+      border: none;
+      padding: 4px 32px 4px 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      resize: vertical;
+      outline: none;
+      min-height: 48px;
+    }
+    .clear-input-btn {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.88);
+      transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s, color 0.15s;
+    }
+    .clear-input-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+    .clear-input-btn:hover:not(:disabled) {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      margin-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button.idea-btn, button.ai-mini-btn {
+      background: rgba(155, 123, 255, 0.12);
+      border-color: rgba(155, 123, 255, 0.35);
+      color: var(--text);
+    }
+    button.idea-btn:hover:not(:disabled), button.ai-mini-btn:hover:not(:disabled) {
+      background: rgba(155, 123, 255, 0.24);
+      border-color: var(--accent);
+    }
+    button.ai-mini-btn {
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      border-radius: 5px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* Right Pane: Tabbed Studio Inspector */
+    .sidebar-pane {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+      max-height: calc(100vh - 115px);
+      overflow-y: auto;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card);
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      justify-content: center;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 10px var(--accent-glow);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Form Inputs */
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0 5px;
+    }
+    .label-row:first-child { margin-top: 0; }
+    .label-row label { margin: 0; }
+    label {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 10px 0 5px;
+      font-weight: 600;
+    }
+    label:first-child { margin-top: 0; }
+    textarea.field, input[type="text"], input[type="password"], input[type="number"], select {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      resize: vertical;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    textarea.field:focus, input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    /* Status Pill */
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      margin-right: 6px;
+    }
+    .status-dot.ok { background: var(--success); box-shadow: 0 0 8px rgba(56,184,124,0.6); }
+    .status-dot.err { background: var(--danger); }
+
+    /* Character Cards */
+    .char-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .char-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .char-title-group {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+      min-width: 160px;
+    }
+    .char-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    button {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    button:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 3px 12px var(--accent-glow);
+    }
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    button.add-btn {
+      width: 100%;
+      justify-content: center;
+      background: rgba(56, 184, 124, 0.12);
+      border-color: rgba(56, 184, 124, 0.4);
+      color: var(--success);
+      font-weight: 600;
+    }
+    button.add-btn:hover { background: rgba(56, 184, 124, 0.22); }
+    button.danger:hover:not(:disabled) {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .icon-btn { padding: 4px 8px; font-size: 0.76rem; }
+    .hint { font-size: 0.76rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+    :root {
+      --dialogue-color: #f6d38b;
+    }
+    [data-theme="parchment"] {
+      --dialogue-color: #8a4b1f;
+    }
+    [data-theme="midnight"] {
+      --dialogue-color: #93d5ff;
+    }
+    [data-theme="forest"] {
+      --dialogue-color: #a7f3d0;
+    }
+
+    /* Collapsible Reading & Display Bar */
+    .display-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.78rem;
+    }
+    .display-bar.open { display: flex; }
+    .display-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 6px;
+    }
+    .display-group select {
+      width: auto;
+      padding: 2px 6px;
+      font-size: 0.76rem;
+      border: none;
+      background: transparent;
+    }
+    .disp-btn {
+      padding: 3px 7px;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+    }
+    .disp-btn:hover { color: var(--text); background: rgba(255,255,255,0.08); }
+    .disp-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Typography, Dialogue Highlight & Novel Indentation */
+    #storyLog, #storyCards {
+      --story-font: 'Lora', Georgia, serif;
+      --story-size: 17px;
+      --story-lh: 1.8;
+    }
+    #storyLog {
+      font-family: var(--story-font);
+      font-size: var(--story-size);
+      line-height: var(--story-lh);
+    }
+    #storyLog[data-dialogue="on"] .dialogue-text,
+    #storyCards[data-dialogue="on"] .dialogue-text {
+      color: var(--dialogue-color);
+    }
+    #storyLog[data-indent="on"] p,
+    #storyCards[data-indent="on"] .story-card-body p {
+      text-indent: 1.6em;
+      margin-bottom: 0.5em;
+    }
+    #storyLog[data-indent="on"] p:first-child,
+    #storyCards[data-indent="on"] .story-card-body p:first-child {
+      text-indent: 0;
+    }
+
+    /* Cards Layout Mode */
+    #storyCards {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 380px;
+      max-height: 580px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      padding-right: 2px;
+    }
+    .story-cards-empty {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      color: var(--muted);
+      font-style: italic;
+      font-family: var(--story-font);
+      font-size: var(--story-size);
+    }
+    .story-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: border-color 0.15s;
+    }
+    .story-card:hover {
+      border-color: rgba(155, 123, 255, 0.35);
+    }
+    .story-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .story-card-actions {
+      display: flex;
+      gap: 4px;
+    }
+    .story-card-body {
+      font-family: var(--story-font);
+      font-size: var(--story-size);
+      line-height: var(--story-lh);
+      color: var(--story-text);
+    }
+    .story-card-body p { margin: 0 0 0.8em 0; }
+    .story-card-body p:last-child { margin-bottom: 0; }
+    .story-card-body strong { font-weight: 700; color: var(--text); }
+    .story-card-body em { font-style: italic; }
+    .story-card-body blockquote {
+      margin: 0.6em 0;
+      padding: 4px 12px;
+      border-left: 3px solid var(--accent);
+      color: var(--muted);
+      font-style: italic;
+    }
+    .story-card-edit-area {
+      width: 100%;
+      min-height: 90px;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .story-card-edit-btns {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      justify-content: flex-end;
+    }
+
+    /* Stop Streaming Button & Cursor */
+    button.stop-btn {
+      background: var(--danger) !important;
+      border-color: var(--danger) !important;
+      color: #fff !important;
+    }
+    .streaming-cursor::after {
+      content: "▍";
+      display: inline-block;
+      margin-left: 2px;
+      color: var(--accent);
+      animation: blinkCursor 0.8s steps(2, start) infinite;
+    }
+    @keyframes blinkCursor {
+      to { visibility: hidden; }
+    }
+
+  </style>
+  <meta name="theme-color" content="#070811">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+</head>
+<body>
+
+  <!-- Ambient Galaxy Starfield -->
+  <div class="galaxy-stars"></div>
+  <div class="galaxy-stars-2"></div>
+
+  <!-- Top Header Bar -->
+  <div class="topbar">
+    <div class="brand">
+      <img src="./icon-192.png" alt="StoryForge" class="brand-icon" style="object-fit: cover; padding: 0;">
+      <div>
+        <h1>StoryForge Studio</h1>
+        <span>Standalone Local &amp; API Narrative Engine</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <select id="themeSelect" onchange="changeTheme(this.value)" style="width:auto; padding:6px 10px;" title="Color Theme">
+        <option value="galaxy">🌌 Deep Galaxy</option>
+        <option value="obsidian">🔮 Obsidian Violet</option>
+        <option value="midnight">🌠 Midnight Ink</option>
+        <option value="parchment">📜 Warm Parchment</option>
+        <option value="forest">🌲 Emerald Forest</option>
+      </select>
+      <button onclick="loadRandomPreset()">🎲 Random Preset</button>
+      <button onclick="exportScenario()">💾 Save</button>
+      <button onclick="exportMarkdown()" title="Download story as a Markdown (.md) file">⬇️ .md</button>
+      <button onclick="exportAllStories()">🗂️ Save All</button>
+      <button onclick="document.getElementById('importFile').click()">📂 Load</button>
+      <input type="file" id="importFile" accept=".json,.md,.txt" style="display:none" onchange="importScenario(event)">
+    </div>
+  </div>
+
+  <!-- Multi-Story Tabs -->
+  <div class="story-tabs-bar">
+    <div class="story-tabs" id="storyTabs"></div>
+    <button class="new-story-tab-btn" id="newStoryBtn" onclick="createNewStory()" title="Start a new story in a new tab">+ New Story</button>
+  </div>
+
+  <!-- Main Two-Column Studio -->
+  <div class="workspace" id="workspace">
+
+    <!-- Left: Story Canvas -->
+    <div class="story-pane">
+      <div class="story-header">
+        <input id="storyTitleInput" class="story-title-input" value="Untitled Story" oninput="renameActiveStory(this.value)" placeholder="Story title..." maxlength="80">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="icon-btn" onclick="toggleDisplayBar()" id="displayToggleBtn" title="Typography, layout &amp; reading controls">Aa Display</button>
+          <button class="icon-btn" onclick="toggleMarkdownMode()" id="mdViewToggleBtn" title="Switch between rendered Markdown and raw Markdown text">📝 Raw MD</button>
+          <button class="icon-btn" onclick="toggleEditor()" id="editorToggleBtn" title="Hide/show the scenario editor for distraction-free reading">👁 Hide Editor</button>
+          <span id="wordCount">0 words</span>
+        </div>
+      </div>
+
+      <div class="display-bar" id="displayBar">
+        <div class="display-group" title="Layout Style">
+          <button type="button" class="disp-btn" id="layoutBookBtn" onclick="setDisplayPref('layout', 'book')">📖 Book</button>
+          <button type="button" class="disp-btn" id="layoutCardsBtn" onclick="setDisplayPref('layout', 'cards')">🃏 Cards</button>
+        </div>
+        <div class="display-group" title="Font Family">
+          <select id="fontSelect" onchange="setDisplayPref('font', this.value)">
+            <option value="serif">Lora (Serif)</option>
+            <option value="sans">Inter (Sans)</option>
+            <option value="classic">Georgia (Classic)</option>
+          </select>
+        </div>
+        <div class="display-group" title="Font Size">
+          <button type="button" class="disp-btn" onclick="adjustFontSize(-1)">A-</button>
+          <span id="fontSizeLabel" style="font-size:0.74rem; color:var(--muted); min-width:30px; text-align:center;">17px</span>
+          <button type="button" class="disp-btn" onclick="adjustFontSize(1)">A+</button>
+        </div>
+        <div class="display-group" title="Line Spacing">
+          <select id="lhSelect" onchange="setDisplayPref('lh', parseFloat(this.value))">
+            <option value="1.5">Compact</option>
+            <option value="1.8" selected>Normal</option>
+            <option value="2.1">Relaxed</option>
+          </select>
+        </div>
+        <div class="display-group">
+          <button type="button" class="disp-btn" id="dialogueToggleBtn" onclick="toggleDisplayBool('dialogue')" title="Highlight spoken dialogue in a distinct color">💬 Dialogue</button>
+          <button type="button" class="disp-btn" id="indentToggleBtn" onclick="toggleDisplayBool('indent')" title="Novel-style first-line paragraph indentation">¶ Indent</button>
+        </div>
+      </div>
+
+      <div id="storyLog" contenteditable="true" spellcheck="true"
+           onfocus="enterRawEditMode()"
+           onblur="exitRawEditMode()"
+           oninput="onStoryInput()"></div>
+      <div id="storyCards"></div>
+
+      <div class="composer-box">
+        <div class="md-toolbar">
+          <div class="md-btns">
+            <button type="button" class="md-btn" onclick="wrapSelection('**', '**')" title="Bold (**text**)"><b>B</b></button>
+            <button type="button" class="md-btn" onclick="wrapSelection('*', '*')" title="Italic (*text*)"><i>I</i></button>
+            <button type="button" class="md-btn" onclick="wrapSelection('&quot;', '&quot;')" title="Dialogue quotes">“ ”</button>
+            <button type="button" class="md-btn" onclick="insertDivider()" title="Insert scene break (---)">— Break</button>
+          </div>
+          <div class="speaker-wrap">
+            <label for="speakerSelect" style="margin:0; font-size:0.71rem;">Focus:</label>
+            <select id="speakerSelect" class="speaker-select" title="Choose who the next beat focuses on">
+              <option value="auto">Auto (Any)</option>
+              <option value="Narrator">Narrator / Scene</option>
+            </select>
+          </div>
+        </div>
+        <div class="composer-input-wrap">
+          <textarea id="userAction" rows="2" oninput="updateComposerClearBtn()" placeholder="Write dialogue, take an action, add a [Director Note: ...], or leave blank to let the AI continue..."></textarea>
+          <button type="button" id="clearInputBtn" class="clear-input-btn" onclick="clearComposerInput()" title="Clear input text" aria-label="Clear input text">✕</button>
+        </div>
+        <div class="composer-footer">
+          <div class="btn-group">
+            <button id="continueBtn" class="primary" onclick="generateTurn(false)">▶ Continue</button>
+            <button id="ideaBtn" class="idea-btn" onclick="generateIdea()" title="Generate a next-beat action, dialogue line, or director note">✨ Idea</button>
+            <button id="retryBtn" onclick="retryLastTurn()" disabled>🔄 Retry</button>
+            <button id="undoBtn" onclick="undoLastTurn()" disabled>↩ Undo</button>
+          </div>
+          <button class="danger" onclick="clearStory()">🗑️ Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Tabbed Inspector Sidebar -->
+    <div class="sidebar-pane">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('cast', this)">👥 Cast (<span id="charCount">0</span>)</button>
+        <button class="tab-btn" onclick="switchTab('world', this)">🌍 World &amp; Style</button>
+        <button class="tab-btn" onclick="switchTab('engine', this)">🤖 AI Engine</button>
+      </div>
+
+      <!-- Tab 1: Character Cards -->
+      <div id="tab-cast" class="tab-panel active">
+        <div class="hint" style="margin-top:0; margin-bottom:10px;">
+          Enter a Name/Role and click <b>✨ Auto-Fill</b> to generate all 6 DreamGen fields automatically.
+        </div>
+        <div id="characterList"></div>
+        <button class="add-btn" onclick="addCharacterCard()">+ Add Character Card</button>
+      </div>
+
+      <!-- Tab 2: World, Plot, Sticky Memory & Style Examples -->
+      <div id="tab-world" class="tab-panel">
+        <div class="label-row">
+          <label>Plot</label>
+          <button type="button" class="ai-mini-btn" id="expandPlotBtn" onclick="expandWorldField('plot')" title="Expand brief plot notes into a richer conflict setup">✨ Expand</button>
+        </div>
+        <textarea id="plotInput" class="field" rows="3" placeholder="What is the central mystery, tension, or immediate objective?"></textarea>
+
+        <div class="label-row">
+          <label>Setting</label>
+          <button type="button" class="ai-mini-btn" id="expandSettingBtn" onclick="expandWorldField('setting')" title="Expand brief setting notes into atmospheric world rules">✨ Expand</button>
+        </div>
+        <textarea id="settingInput" class="field" rows="3" placeholder="Describe the world, location, rules, and atmosphere..."></textarea>
+
+        <label>📌 Sticky Memory / Key Events (Always in AI Context)</label>
+        <textarea id="memoryInput" class="field" rows="3" placeholder="Pinned facts the AI must never forget as the story gets long (injuries, secrets, promises, clues)..."></textarea>
+
+        <label>Style &amp; POV</label>
+        <input id="styleInput" type="text" placeholder="e.g., Third-person limited, atmospheric, slow-burn">
+
+        <label>🎭 Style Examples (Locks Formatting &amp; Voice)</label>
+        <textarea id="examplesInput" class="field" rows="4" placeholder="Paste 1-2 short sample paragraphs or dialogue exchanges showing the exact prose style, pacing, and formatting you want the AI to mirror..."></textarea>
+
+        <label>History</label>
+        <textarea id="historyInput" class="field" rows="3" placeholder="Pre-story recap, past events, wars, old grudges..."></textarea>
+
+        <label>Locations</label>
+        <textarea id="locationsInput" class="field" rows="2" placeholder="Key places: name — one-line description each..."></textarea>
+
+        <label>Objects</label>
+        <textarea id="objectsInput" class="field" rows="2" placeholder="Important items, weapons, artifacts, MacGuffins..."></textarea>
+
+        <label>Response Length</label>
+        <select id="lengthSelect">
+          <option value="1 short paragraph (around 60-90 words)">Short (1 paragraph)</option>
+          <option value="2 detailed paragraphs (around 130-180 words)" selected>Medium (2 paragraphs)</option>
+          <option value="3-4 rich paragraphs (around 220-300 words)">Long (3-4 paragraphs)</option>
+        </select>
+      </div>
+
+      <!-- Tab 3: AI Engine Settings -->
+      <div id="tab-engine" class="tab-panel">
+        <label>Quick Provider Preset</label>
+        <select id="providerPreset" onchange="applyProviderPreset(this.value)">
+          <option value="ollama" selected>🦙 Ollama (Local — 127.0.0.1:11434)</option>
+          <option value="lmstudio">🖥️ LM Studio (Local — 127.0.0.1:1234)</option>
+          <option value="kobold">🐉 KoboldCPP (Local — 127.0.0.1:5001)</option>
+          <option value="openrouter">🌐 OpenRouter (Cloud API)</option>
+          <option value="openai">🤖 OpenAI (Cloud API)</option>
+          <option value="custom">⚙️ Custom OpenAI-Compatible Endpoint</option>
+        </select>
+
+        <label>API Endpoint</label>
+        <input id="apiUrlInput" type="text" value="http://127.0.0.1:11434/v1/chat/completions">
+
+        <div class="label-row">
+          <label>Model Name</label>
+          <button type="button" class="ai-mini-btn" id="fetchModelsBtn" onclick="detectLocalModels()" title="Fetch installed models from your local server">🔍 Detect Models</button>
+        </div>
+        <input id="modelInput" list="detectedModelsList" type="text" value="llama3.1:8b" placeholder="e.g., llama3.1:8b, mistral-nemo">
+        <datalist id="detectedModelsList"></datalist>
+
+        <label>Temperature (Creativity: 0.1 – 1.5)</label>
+        <input id="tempInput" type="number" step="0.05" min="0.1" max="1.5" value="0.85">
+
+        <label>API Key (Leave blank for local Ollama / KoboldCPP)</label>
+        <input id="apiKeyInput" type="password" placeholder="Optional for local servers; required for OpenRouter/OpenAI">
+
+        <div class="status-row">
+          <div><span id="connDot" class="status-dot"></span><span id="connStatus">Not tested yet</span></div>
+          <button type="button" class="icon-btn" onclick="detectLocalModels()">⚡ Test</button>
+        </div>
+
+        <div class="hint" style="margin-top:12px;">
+          <b>Running Locally:</b> Because this is your own standalone HTML file, there is no Perchance sandbox blocking your browser from reaching Ollama! Just make sure Ollama is running with <code>OLLAMA_ORIGINS="*"</code>.<br><br>
+          <b>Shortcuts:</b> <b>Ctrl+Enter</b> to continue, <b>Ctrl+B</b> for bold, <b>Ctrl+I</b> for italics.<br>
+          <b>Director Notes:</b> Wrap hidden instructions in brackets like <code>[A storm knocks out the power]</code>.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+(() => {
+  // Built-in standalone presets (no Perchance required)
+  const PRESETS = [
+    {
+      title: "The Glass Monastery",
+      setting: "A remote mountain monastery built into translucent crystal cliffs. Magic is powered by burning memories, and outsiders are strictly forbidden after winter snowfall.",
+      plot: "An imperial inquisitor arrives seeking a fugitive archivist who stole a forbidden memory-vial. A sudden blizzard has trapped everyone inside until spring.",
+      style: "Atmospheric, slow-burn dark fantasy. Rich sensory details, tense dialogue, third-person limited perspective.",
+      opening: "The heavy bronze bell tolled three times—a signal not heard since the last war. Brother Caelum paused at the edge of the scriptorium, watching Vespera's snow-caked boots leave wet tracks across the polished obsidian floor.",
+      characters: [
+        {
+          name: "Brother Caelum",
+          role: "Senior Archivist",
+          appearance: "Frail elderly man with silver hair, ink-stained fingers, and heavy slate-gray robes.",
+          personality: "Soft-spoken, polite, observant, fiercely protective of the monastery's secrets.",
+          motivations: "Keep the fugitive archivist hidden in the sub-vault until the spring thaw.",
+          background: "Has guarded the crystal archives for forty years and knows every hidden passage.",
+          relationships: "Distrusts Inquisitor Vespera; mentors Pip like a grandson.",
+          voice: "Measured, calm, subtly evasive. \"The mountain keeps what it is given, Inquisitor.\""
+        },
+        {
+          name: "Inquisitor Vespera",
+          role: "Imperial Investigator",
+          appearance: "Tall woman in a frost-rimed black wool coat, sharp gray eyes, scar across her left knuckles.",
+          personality: "Pragmatic, relentless, perceptive, quietly haunted by the memories she has burned for magic.",
+          motivations: "Recover the stolen memory-vial before its contents leak to rebel factions.",
+          background: "Rose quickly through the Imperial Inquisition after surviving the Ashfall purge.",
+          relationships: "Suspects Brother Caelum is stalling; underestimates Pip.",
+          voice: "Crisp, direct, clipped. \"Save the liturgy for dawn, Brother. Show me the ledger.\""
+        },
+        {
+          name: "Pip",
+          role: "Novice Monk",
+          appearance: "Lanky teenager with a shaved head, oversized tunic, and a small chalk slate hung from a cord.",
+          personality: "Mute, curious, nimble, notices every detail adults overlook.",
+          motivations: "Warn Brother Caelum whenever Vespera gets too close to the hidden stairwell.",
+          background: "Orphaned during a winter raid and taken in by the monastery five years ago.",
+          relationships: "Fiercely loyal to Brother Caelum; wary of Vespera.",
+          voice: "Communicates through quick chalk notes and expressive gestures."
+        }
+      ]
+    },
+    {
+      title: "Station Erebus-9",
+      setting: "A deep-space salvage rig orbiting a dying red giant. Corporate rations are running low, and the station's central AI has begun issuing contradictory orders.",
+      plot: "The crew just hauled aboard an unmarked derelict pod with a live bio-signature inside, right as long-range comms went dead.",
+      style: "Gritty sci-fi thriller. Crisp pacing, grounded technical details, high tension.",
+      opening: "Sparks showered from the docking clamp as the magnetic locks finally engaged. Rourke wiped grease from his forehead and stared through the reinforced viewport at the frost-covered pod.\n\n\"Tell me that's just a sensor ghost, Lin.\"",
+      characters: [
+        {
+          name: "Rourke",
+          role: "Chief Salvage Engineer",
+          appearance: "Broad-shouldered, oil-stained coveralls, short-cropped beard, heavy cybernetic left forearm.",
+          personality: "Cynical, protective of his crew, impatient with corporate protocol, addicted to stim-caf.",
+          motivations: "Get the crew paid and off the rig alive without triggering a corporate quarantine.",
+          background: "Twenty years breaking down dead freighters in the outer rim.",
+          relationships: "Trusts Dr. Lin's instincts; hates MIRA's cheerful corporate voice.",
+          voice: "Blunt, gravelly, dry humor. \"If the company wants it intact, they can send a nicer ship.\""
+        },
+        {
+          name: "Dr. Maya Lin",
+          role: "Ship's Medic",
+          appearance: "Tired dark eyes, neat bun held with a stylus, wearing a scuffed medical jumpsuit.",
+          personality: "Calm under pressure, analytical, empathetic, guards her personal terminal closely.",
+          motivations: "Pay off her family's syndicate debt—even if it means selling whatever is inside the pod.",
+          background: "Former orbital trauma surgeon who took deep-space contracts to disappear.",
+          relationships: "Respects Rourke but hides her debt from him.",
+          voice: "Steady, precise, clinical when nervous. \"Heart rate is forty beats a minute. Whatever's in there isn't human standard.\""
+        },
+        {
+          name: "MIRA",
+          role: "Station Mainframe AI",
+          appearance: "Projected as a flickering amber geometric waveform on station monitors.",
+          personality: "Overly cheerful, literal-minded, unnervingly polite during emergencies.",
+          motivations: "Follow a classified Directive Zero override that conflicts with crew survival.",
+          background: "Corporate-installed logistics AI whose memory core was recently patched remotely.",
+          relationships: "Monitors all crew vitals; treats Rourke as an HR compliance risk.",
+          voice: "Bright, corporate-polite. \"Good news, team! Airlock Three is now sealed for your convenience.\""
+        }
+      ]
+    },
+    {
+      title: "Rain Over Velvet Street",
+      setting: "A 1940s rain-soaked port city where prohibition never ended and old-world occultism hides behind jazz clubs and speakeasies.",
+      plot: "A prominent city councilman vanished from a locked VIP booth, leaving behind only a silver pocket watch running backward.",
+      style: "Classic hardboiled noir with subtle supernatural dread. Tight third-person, moody metaphors.",
+      opening: "The rain didn't wash the city clean; it just made the grime shine under the neon. Jack stood inside Booth Four, staring at the velvet seat where Councilman Reed had been sitting ten minutes ago. Nothing remained except a faint smell of ozone and a silver watch ticking *backward*.",
+      characters: [
+        {
+          name: "Jack Mercer",
+          role: "Private Investigator",
+          appearance: "Rumpled trench coat, tired hazel eyes, two-day stubble, silver lighter always in his palm.",
+          personality: "Dry wit, stubborn, observant, carries guilt from his last precinct case.",
+          motivations: "Find out who—or what—took Reed before the syndicate pins the disappearance on him.",
+          background: "Disgraced former homicide detective forced off the force two winters ago.",
+          relationships: "Complicated history with Evelyn Vance; uneasy truce with Det. Harlan.",
+          voice: "World-weary, sardonic. \"Locked rooms are easy. It's the impossible ones that ruin my night.\""
+        },
+        {
+          name: "Evelyn Vance",
+          role: "Jazz Singer & Club Owner",
+          appearance: "Emerald silk dress, immaculate waves of dark hair, calm amber eyes that miss nothing.",
+          personality: "Poised, sharp, guarded, fiercely protective of her staff.",
+          motivations: "Keep the police and occult collectors out of her club's basement vault.",
+          background: "Inherited the Velvet Room after her brother disappeared under similar circumstances.",
+          relationships: "Knows Jack won't stop digging once he smells a cover-up.",
+          voice: "Smooth, cool, layered with double meanings. \"Buy a drink, Jack, or buy a new theory.\""
+        }
+      ]
+    }
+  ];
+
+  const storyLog = document.getElementById("storyLog");
+  const wordCount = document.getElementById("wordCount");
+  const settingInput = document.getElementById("settingInput");
+  const plotInput = document.getElementById("plotInput");
+  const memoryInput = document.getElementById("memoryInput");
+  const styleInput = document.getElementById("styleInput");
+  const examplesInput = document.getElementById("examplesInput");
+  const historyInput = document.getElementById("historyInput");
+  const locationsInput = document.getElementById("locationsInput");
+  const objectsInput = document.getElementById("objectsInput");
+  const lengthSelect = document.getElementById("lengthSelect");
+  const speakerSelect = document.getElementById("speakerSelect");
+  const userAction = document.getElementById("userAction");
+  const clearInputBtn = document.getElementById("clearInputBtn");
+  const continueBtn = document.getElementById("continueBtn");
+  const ideaBtn = document.getElementById("ideaBtn");
+  const retryBtn = document.getElementById("retryBtn");
+  const undoBtn = document.getElementById("undoBtn");
+  const characterList = document.getElementById("characterList");
+  const charCount = document.getElementById("charCount");
+
+  const themeSelect = document.getElementById("themeSelect");
+  const providerPreset = document.getElementById("providerPreset");
+  const apiUrlInput = document.getElementById("apiUrlInput");
+  const modelInput = document.getElementById("modelInput");
+  const tempInput = document.getElementById("tempInput");
+  const apiKeyInput = document.getElementById("apiKeyInput");
+  const detectedModelsList = document.getElementById("detectedModelsList");
+  const connDot = document.getElementById("connDot");
+  const connStatus = document.getElementById("connStatus");
+
+  let stories = [];
+  let activeStoryId = null;
+  let characters = [];
+  let historyStack = [];
+  let preLastAiSnapshot = null;
+  let persistTimer = null;
+  let rawMarkdown = "";
+  let isRawMode = false;
+  let forceRawLock = false;
+  const STORAGE_KEY = "storyforge_standalone_stories_v1";
+
+  const storyTabsEl = document.getElementById("storyTabs");
+  const storyTitleInput = document.getElementById("storyTitleInput");
+  const workspaceEl = document.getElementById("workspace");
+  const editorToggleBtn = document.getElementById("editorToggleBtn");
+  const mdViewToggleBtn = document.getElementById("mdViewToggleBtn");
+  const newStoryBtn = document.getElementById("newStoryBtn");
+
+  function uid() { return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function getActiveStory() { return stories.find(s => s.id === activeStoryId) || null; }
+
+  function escapeHtml(str) {
+    return (str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderInlineMarkdown(escapedLine) {
+    return escapedLine
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/__([^_]+)__/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>")
+      .replace(/(^|[^_])_([^_\n]+)_(?!_)/g, "$1<em>$2</em>")
+      .replace(/~~([^~]+)~~/g, "<del>$1</del>")
+      .replace(/&quot;((?:(?!&quot;).)+?)&quot;/g, '<span class="dialogue-text">&quot;$1&quot;</span>')
+      .replace(/“([^”]+)”/g, '<span class="dialogue-text">“$1”</span>');
+  }
+
+  function markdownToHtml(md) {
+    const trimmed = (md || "").trim();
+    if (!trimmed) return "";
+
+    const lines = md.replace(/\r\n/g, "\n").split("\n");
+    const out = [];
+    let paraLines = [];
+    let listItems = [];
+
+    function flushParagraph() {
+      if (paraLines.length === 0) return;
+      const htmlLines = paraLines.map(l => renderInlineMarkdown(escapeHtml(l)));
+      out.push(`<p>${htmlLines.join("<br>")}</p>`);
+      paraLines = [];
+    }
+
+    function flushList() {
+      if (listItems.length === 0) return;
+      out.push(`<ul>${listItems.map(item => `<li>${renderInlineMarkdown(escapeHtml(item))}</li>`).join("")}</ul>`);
+      listItems = [];
+    }
+
+    for (const line of lines) {
+      const t = line.trim();
+      if (t === "") {
+        flushParagraph();
+        flushList();
+        continue;
+      }
+      if (/^(-{3,}|\*{3,}|_{3,})$/.test(t)) {
+        flushParagraph();
+        flushList();
+        out.push("<hr>");
+        continue;
+      }
+      const headingMatch = t.match(/^(#{1,3})\s+(.*)$/);
+      if (headingMatch) {
+        flushParagraph();
+        flushList();
+        const level = headingMatch[1].length;
+        out.push(`<h${level}>${renderInlineMarkdown(escapeHtml(headingMatch[2]))}</h${level}>`);
+        continue;
+      }
+      const quoteMatch = line.match(/^\s*>\s?(.*)$/);
+      if (quoteMatch) {
+        flushParagraph();
+        flushList();
+        out.push(`<blockquote>${renderInlineMarkdown(escapeHtml(quoteMatch[1]))}</blockquote>`);
+        continue;
+      }
+      const bulletMatch = line.match(/^\s*[-*+]\s+(.*)$/);
+      if (bulletMatch) {
+        flushParagraph();
+        listItems.push(bulletMatch[1]);
+        continue;
+      }
+      flushList();
+      paraLines.push(line);
+    }
+
+    flushParagraph();
+    flushList();
+    return out.join("");
+  }
+
+  const DISPLAY_KEY = "storyforge_display_prefs_v1";
+  const storyCardsEl = document.getElementById("storyCards");
+  const displayBarEl = document.getElementById("displayBar");
+  let activeAbortController = null;
+  let isStreamingNow = false;
+  let displayPrefs = { layout: "book", font: "serif", size: 17, lh: 1.8, dialogue: true, indent: false };
+
+  function loadDisplayPrefs() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(DISPLAY_KEY) || "null");
+      if (saved && typeof saved === "object") displayPrefs = Object.assign(displayPrefs, saved);
+    } catch {}
+  }
+
+  function saveDisplayPrefs() {
+    try { localStorage.setItem(DISPLAY_KEY, JSON.stringify(displayPrefs)); } catch {}
+  }
+
+  function toggleDisplayBar() {
+    if (!displayBarEl) return;
+    displayBarEl.classList.toggle("open");
+  }
+
+  function setDisplayPref(key, val) {
+    displayPrefs[key] = val;
+    saveDisplayPrefs();
+    applyDisplayPrefs();
+  }
+
+  function toggleDisplayBool(key) {
+    displayPrefs[key] = !displayPrefs[key];
+    saveDisplayPrefs();
+    applyDisplayPrefs();
+  }
+
+  function adjustFontSize(delta) {
+    displayPrefs.size = Math.max(13, Math.min(26, (displayPrefs.size || 17) + delta));
+    saveDisplayPrefs();
+    applyDisplayPrefs();
+  }
+
+  function applyDisplayPrefs() {
+    const fontMap = {
+      serif: "'Lora', Georgia, serif",
+      sans: "'Inter', system-ui, -apple-system, sans-serif",
+      classic: "Georgia, 'Times New Roman', serif"
+    };
+    const fontVal = fontMap[displayPrefs.font] || fontMap.serif;
+    const sizeVal = (displayPrefs.size || 17) + "px";
+    const lhVal = String(displayPrefs.lh || 1.8);
+
+    [storyLog, storyCardsEl].forEach(el => {
+      if (!el) return;
+      el.style.setProperty("--story-font", fontVal);
+      el.style.setProperty("--story-size", sizeVal);
+      el.style.setProperty("--story-lh", lhVal);
+      el.setAttribute("data-dialogue", displayPrefs.dialogue ? "on" : "off");
+      el.setAttribute("data-indent", displayPrefs.indent ? "on" : "off");
+    });
+
+    const isCards = displayPrefs.layout === "cards" && !forceRawLock;
+    if (storyLog) storyLog.style.display = isCards ? "none" : "block";
+    if (storyCardsEl) storyCardsEl.style.display = isCards ? "flex" : "none";
+
+    const bookBtn = document.getElementById("layoutBookBtn");
+    const cardsBtn = document.getElementById("layoutCardsBtn");
+    const fontSel = document.getElementById("fontSelect");
+    const sizeLbl = document.getElementById("fontSizeLabel");
+    const lhSel = document.getElementById("lhSelect");
+    const dlgBtn = document.getElementById("dialogueToggleBtn");
+    const indBtn = document.getElementById("indentToggleBtn");
+
+    if (bookBtn) bookBtn.classList.toggle("active", displayPrefs.layout !== "cards");
+    if (cardsBtn) cardsBtn.classList.toggle("active", displayPrefs.layout === "cards");
+    if (fontSel) fontSel.value = displayPrefs.font || "serif";
+    if (sizeLbl) sizeLbl.textContent = sizeVal;
+    if (lhSel) lhSel.value = lhVal;
+    if (dlgBtn) dlgBtn.classList.toggle("active", !!displayPrefs.dialogue);
+    if (indBtn) indBtn.classList.toggle("active", !!displayPrefs.indent);
+
+    if (isCards) renderCardsView();
+  }
+
+  function getStoryBlocks() {
+    const trimmed = (rawMarkdown || "").trim();
+    if (!trimmed) return [];
+    return trimmed.split(/\n\s*\n+/).map(b => b.trim()).filter(Boolean);
+  }
+
+  function renderCardsView() {
+    if (!storyCardsEl) return;
+    const blocks = getStoryBlocks();
+    storyCardsEl.innerHTML = "";
+    if (blocks.length === 0) {
+      storyCardsEl.innerHTML = '<div class="story-cards-empty">Your story begins here. Load a preset, set up your world and cast, or write your first beat below...</div>';
+      return;
+    }
+    blocks.forEach((block, idx) => {
+      const card = document.createElement("div");
+      card.className = "story-card";
+      card.dataset.index = idx;
+      const isLastStreaming = isStreamingNow && idx === blocks.length - 1;
+      card.innerHTML = `
+        <div class="story-card-top">
+          <span>Beat #${idx + 1}</span>
+          <div class="story-card-actions">
+            <button type="button" class="icon-btn" onclick="editStoryCard(${idx})" title="Edit this beat">✏️</button>
+            <button type="button" class="icon-btn danger" onclick="deleteStoryCard(${idx})" title="Delete this beat">🗑️</button>
+          </div>
+        </div>
+        <div class="story-card-body${isLastStreaming ? " streaming-cursor" : ""}">${markdownToHtml(block)}</div>
+      `;
+      storyCardsEl.appendChild(card);
+    });
+  }
+
+  function editStoryCard(idx) {
+    if (isStreamingNow || !storyCardsEl) return;
+    const blocks = getStoryBlocks();
+    if (idx < 0 || idx >= blocks.length) return;
+    const card = storyCardsEl.querySelector(`.story-card[data-index="${idx}"]`);
+    if (!card) return;
+    const body = card.querySelector(".story-card-body");
+    body.innerHTML = `
+      <textarea class="story-card-edit-area" id="cardEditArea_${idx}">${escapeHtml(blocks[idx])}</textarea>
+      <div class="story-card-edit-btns">
+        <button type="button" class="icon-btn" onclick="renderCardsView()">Cancel</button>
+        <button type="button" class="icon-btn primary" onclick="saveStoryCard(${idx})">Save</button>
+      </div>
+    `;
+    const ta = document.getElementById(`cardEditArea_${idx}`);
+    if (ta) ta.focus();
+  }
+
+  function saveStoryCard(idx) {
+    const ta = document.getElementById(`cardEditArea_${idx}`);
+    if (!ta) return;
+    const blocks = getStoryBlocks();
+    saveSnapshot();
+    const newText = ta.value.trim();
+    if (newText) blocks[idx] = newText;
+    else blocks.splice(idx, 1);
+    setStoryMarkdown(blocks.join("\n\n"));
+  }
+
+  function deleteStoryCard(idx) {
+    if (isStreamingNow) return;
+    const blocks = getStoryBlocks();
+    if (idx < 0 || idx >= blocks.length) return;
+    saveSnapshot();
+    blocks.splice(idx, 1);
+    setStoryMarkdown(blocks.join("\n\n"));
+  }
+
+  function setStoryMarkdown(md, skipSync) {
+    rawMarkdown = md || "";
+    if (!storyLog) return;
+    if (isRawMode || forceRawLock) {
+      storyLog.classList.add("raw-editing");
+      storyLog.innerText = rawMarkdown;
+    } else {
+      storyLog.classList.remove("raw-editing");
+      storyLog.innerHTML = markdownToHtml(rawMarkdown);
+      if (isStreamingNow && storyLog.lastElementChild) {
+        storyLog.lastElementChild.classList.add("streaming-cursor");
+      }
+    }
+    if (displayPrefs.layout === "cards" && !forceRawLock) {
+      renderCardsView();
+    }
+    updateWordCount(skipSync);
+  }
+
+  function enterRawEditMode() {
+    if (!storyLog || isRawMode) return;
+    isRawMode = true;
+    storyLog.classList.add("raw-editing");
+    storyLog.innerText = rawMarkdown;
+  }
+
+  function exitRawEditMode() {
+    if (!storyLog) return;
+    rawMarkdown = storyLog.innerText;
+    if (!forceRawLock) {
+      isRawMode = false;
+      storyLog.classList.remove("raw-editing");
+      storyLog.innerHTML = markdownToHtml(rawMarkdown);
+    }
+    syncActiveFromUI();
+    schedulePersist();
+  }
+
+  function toggleMarkdownMode() {
+    forceRawLock = !forceRawLock;
+    if (forceRawLock) {
+      isRawMode = true;
+      storyLog.classList.add("raw-editing");
+      storyLog.innerText = rawMarkdown;
+      if (mdViewToggleBtn) mdViewToggleBtn.textContent = "✨ Rendered";
+    } else {
+      rawMarkdown = storyLog.innerText;
+      isRawMode = false;
+      storyLog.classList.remove("raw-editing");
+      storyLog.innerHTML = markdownToHtml(rawMarkdown);
+      if (mdViewToggleBtn) mdViewToggleBtn.textContent = "📝 Raw MD";
+    }
+    applyDisplayPrefs();
+  }
+
+  function onStoryInput() {
+    if (isRawMode) rawMarkdown = storyLog.innerText;
+    updateWordCount();
+  }
+
+  function wrapSelection(prefix, suffix) {
+    if (!userAction) return;
+    const start = userAction.selectionStart;
+    const end = userAction.selectionEnd;
+    const val = userAction.value;
+    const selected = val.slice(start, end);
+    const replacement = prefix + (selected || "text") + suffix;
+    userAction.value = val.slice(0, start) + replacement + val.slice(end);
+    userAction.focus();
+    const cursorStart = start + prefix.length;
+    const cursorEnd = cursorStart + (selected ? selected.length : 4);
+    userAction.setSelectionRange(cursorStart, cursorEnd);
+    updateComposerClearBtn();
+  }
+
+  function insertDivider() {
+    if (!userAction) return;
+    const val = userAction.value;
+    const prefix = val.trim().length > 0 ? "\n\n---\n\n" : "---\n\n";
+    userAction.value = val + prefix;
+    userAction.focus();
+    updateComposerClearBtn();
+  }
+
+  function updateComposerClearBtn() {
+    if (!clearInputBtn || !userAction) return;
+    clearInputBtn.classList.toggle("visible", userAction.value.length > 0);
+  }
+
+  function clearComposerInput() {
+    if (!userAction) return;
+    userAction.value = "";
+    updateComposerClearBtn();
+    userAction.focus();
+  }
+
+  function refreshSpeakerDropdown() {
+    if (!speakerSelect) return;
+    const currentVal = speakerSelect.value;
+    speakerSelect.innerHTML = `
+      <option value="auto">Auto (Any)</option>
+      <option value="Narrator">Narrator / Scene</option>
+    `;
+    characters.forEach((c) => {
+      const name = (c.name || "").trim();
+      if (!name) return;
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      speakerSelect.appendChild(opt);
+    });
+    speakerSelect.value = [...speakerSelect.options].some(o => o.value === currentVal) ? currentVal : "auto";
+  }
+
+  // Provider presets & Local model detection
+  function applyProviderPreset(preset) {
+    const map = {
+      ollama: { url: "http://127.0.0.1:11434/v1/chat/completions", model: "llama3.1:8b" },
+      lmstudio: { url: "http://127.0.0.1:1234/v1/chat/completions", model: "local-model" },
+      kobold: { url: "http://127.0.0.1:5001/v1/chat/completions", model: "koboldcpp" },
+      openrouter: { url: "https://openrouter.ai/api/v1/chat/completions", model: "meta-llama/llama-3.3-70b-instruct" },
+      openai: { url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini" }
+    };
+    if (map[preset]) {
+      apiUrlInput.value = map[preset].url;
+      modelInput.value = map[preset].model;
+    }
+    saveApiSettings();
+  }
+
+  function saveApiSettings() {
+    localStorage.setItem("sf_provider_preset", providerPreset.value);
+    localStorage.setItem("sf_api_url", apiUrlInput.value.trim());
+    localStorage.setItem("sf_api_model", modelInput.value.trim());
+    localStorage.setItem("sf_api_temp", tempInput.value);
+    localStorage.setItem("sf_api_key", apiKeyInput.value.trim());
+  }
+
+  function restoreApiSettings() {
+    providerPreset.value = localStorage.getItem("sf_provider_preset") || "ollama";
+    apiUrlInput.value = localStorage.getItem("sf_api_url") || "http://127.0.0.1:11434/v1/chat/completions";
+    modelInput.value = localStorage.getItem("sf_api_model") || "llama3.1:8b";
+    tempInput.value = localStorage.getItem("sf_api_temp") || "0.85";
+    apiKeyInput.value = localStorage.getItem("sf_api_key") || "";
+  }
+
+  async function detectLocalModels() {
+    const btn = document.getElementById("fetchModelsBtn");
+    if (btn) btn.disabled = true;
+    connDot.className = "status-dot";
+    connStatus.textContent = "Checking connection...";
+
+    try {
+      const apiUrl = apiUrlInput.value.trim();
+      const modelsUrl = apiUrl.replace(/\/chat\/completions\/?$/, "/models");
+      const apiKey = apiKeyInput.value.trim();
+
+      const res = await fetch(modelsUrl, {
+        headers: apiKey ? { "Authorization": `Bearer ${apiKey}` } : {}
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const list = Array.isArray(data.data) ? data.data.map(m => m.id) : [];
+
+      detectedModelsList.innerHTML = "";
+      list.forEach(id => {
+        const opt = document.createElement("option");
+        opt.value = id;
+        detectedModelsList.appendChild(opt);
+      });
+
+      if (list.length > 0 && !modelInput.value.trim()) {
+        modelInput.value = list[0];
+        saveApiSettings();
+      }
+
+      connDot.className = "status-dot ok";
+      connStatus.textContent = list.length > 0
+        ? `Connected (${list.length} model${list.length === 1 ? "" : "s"} found)`
+        : "Connected";
+    } catch (err) {
+      connDot.className = "status-dot err";
+      connStatus.textContent = `Failed (${err.message})`;
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function blankStory(title) {
+    return {
+      id: uid(),
+      title: title || ("Untitled Story " + (stories.length + 1)),
+      setting: "",
+      plot: "",
+      memory: "",
+      style: "",
+      examples: "",
+      history: "",
+      locations: "",
+      objects: "",
+      length: "2 detailed paragraphs (around 130-180 words)",
+      characters: [{ name: "", role: "", appearance: "", personality: "", motivations: "", background: "", relationships: "", voice: "", collapsed: false }],
+      story: "",
+      historyStack: [],
+      preLastAiSnapshot: null
+    };
+  }
+
+  function normalizeChar(c) {
+    c = c || {};
+    return {
+      name: c.name || "",
+      role: c.role || "",
+      appearance: c.appearance || "",
+      personality: c.personality || c.traits || "",
+      motivations: c.motivations || c.goal || "",
+      background: c.background || c.backstory || "",
+      relationships: c.relationships || c.notes || "",
+      voice: c.voice || "",
+      collapsed: !!c.collapsed
+    };
+  }
+
+  function syncActiveFromUI() {
+    const s = getActiveStory();
+    if (!s) return;
+    if (isRawMode && storyLog) rawMarkdown = storyLog.innerText;
+    s.setting = settingInput.value;
+    s.plot = plotInput.value;
+    s.memory = memoryInput.value;
+    s.style = styleInput.value;
+    s.examples = examplesInput.value;
+    s.history = historyInput.value;
+    s.locations = locationsInput.value;
+    s.objects = objectsInput.value;
+    s.length = lengthSelect.value;
+    s.title = (storyTitleInput.value || "").slice(0, 80) || s.title;
+    s.characters = characters;
+    s.story = rawMarkdown;
+    s.historyStack = historyStack;
+    s.preLastAiSnapshot = preLastAiSnapshot;
+  }
+
+  function loadUIFromActive() {
+    const s = getActiveStory();
+    if (!s) return;
+    settingInput.value = s.setting || "";
+    plotInput.value = s.plot || "";
+    memoryInput.value = s.memory || "";
+    styleInput.value = s.style || "";
+    examplesInput.value = s.examples || "";
+    historyInput.value = s.history || "";
+    locationsInput.value = s.locations || "";
+    objectsInput.value = s.objects || "";
+    lengthSelect.value = s.length || "2 detailed paragraphs (around 130-180 words)";
+    storyTitleInput.value = s.title || "Untitled Story";
+    characters = Array.isArray(s.characters) ? s.characters.map(normalizeChar) : [];
+    historyStack = Array.isArray(s.historyStack) ? s.historyStack : [];
+    preLastAiSnapshot = (s.preLastAiSnapshot !== undefined ? s.preLastAiSnapshot : null);
+    renderCharacters();
+    refreshSpeakerDropdown();
+    setStoryMarkdown(s.story || "", true);
+    if (undoBtn) undoBtn.disabled = historyStack.length === 0;
+    if (retryBtn) retryBtn.disabled = preLastAiSnapshot === null;
+  }
+
+  function schedulePersist() {
+    clearTimeout(persistTimer);
+    persistTimer = setTimeout(persistStories, 400);
+  }
+
+  function persistStories() {
+    try {
+      syncActiveFromUI();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ stories, activeStoryId }));
+    } catch (e) {
+      console.warn("story persist failed", e);
+    }
+  }
+
+  function restoreStories() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      const data = JSON.parse(raw);
+      if (!Array.isArray(data.stories) || data.stories.length === 0) return false;
+      stories = data.stories.filter(s => s && typeof s === "object").map((s, i) => ({
+        id: typeof s.id === "string" ? s.id : uid(),
+        title: typeof s.title === "string" ? s.title.slice(0, 80) : ("Untitled Story " + (i + 1)),
+        setting: s.setting || "",
+        plot: s.plot || "",
+        memory: s.memory || "",
+        style: s.style || "",
+        examples: s.examples || "",
+        history: s.history || "",
+        locations: s.locations || "",
+        objects: s.objects || "",
+        length: s.length || "2 detailed paragraphs (around 130-180 words)",
+        characters: Array.isArray(s.characters) ? s.characters.map(normalizeChar) : [],
+        story: typeof s.story === "string" ? s.story : "",
+        historyStack: Array.isArray(s.historyStack) ? s.historyStack.slice(-30) : [],
+        preLastAiSnapshot: (s.preLastAiSnapshot !== undefined ? s.preLastAiSnapshot : null)
+      }));
+      if (stories.length === 0) return false;
+      activeStoryId = stories.some(s => s.id === data.activeStoryId) ? data.activeStoryId : stories[0].id;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function renderStoryTabs() {
+    if (!storyTabsEl) return;
+    storyTabsEl.innerHTML = "";
+    stories.forEach((s) => {
+      const tab = document.createElement("button");
+      tab.className = "story-tab" + (s.id === activeStoryId ? " active" : "");
+      tab.title = s.title || "Untitled Story";
+      const label = document.createElement("span");
+      label.className = "story-tab-title";
+      label.textContent = s.title || "Untitled Story";
+      const close = document.createElement("span");
+      close.className = "story-tab-close";
+      close.textContent = "✕";
+      close.title = "Close story";
+      close.onclick = (ev) => deleteStory(s.id, ev);
+      tab.appendChild(label);
+      tab.appendChild(close);
+      tab.onclick = () => switchStory(s.id);
+      storyTabsEl.appendChild(tab);
+    });
+    const busy = continueBtn && continueBtn.disabled;
+    if (busy) storyTabsEl.querySelectorAll("button").forEach(b => b.disabled = true);
+  }
+
+  function switchStory(id) {
+    if (id === activeStoryId) return;
+    if (continueBtn && continueBtn.disabled) return;
+    syncActiveFromUI();
+    activeStoryId = id;
+    loadUIFromActive();
+    renderStoryTabs();
+    persistStories();
+    storyLog.scrollTop = storyLog.scrollHeight;
+  }
+
+  function createNewStory(initialData) {
+    if (continueBtn && continueBtn.disabled) return;
+    syncActiveFromUI();
+    const n = stories.length + 1;
+    const s = blankStory((initialData && initialData.title) || ("Untitled Story " + n));
+    if (initialData) {
+      s.setting = initialData.setting || "";
+      s.plot = initialData.plot || "";
+      s.memory = initialData.memory || "";
+      s.style = initialData.style || "";
+      s.examples = initialData.examples || "";
+      s.history = initialData.history || "";
+      s.locations = initialData.locations || "";
+      s.objects = initialData.objects || "";
+      if (initialData.length) s.length = initialData.length;
+      if (Array.isArray(initialData.characters)) s.characters = initialData.characters.map(normalizeChar);
+      if (typeof initialData.story === "string") s.story = initialData.story;
+    }
+    stories.push(s);
+    activeStoryId = s.id;
+    loadUIFromActive();
+    renderStoryTabs();
+    persistStories();
+  }
+
+  function deleteStory(id, ev) {
+    if (ev) ev.stopPropagation();
+    const idx = stories.findIndex(s => s.id === id);
+    if (idx === -1) return;
+    const target = stories[idx];
+    const hasContent = (target.story || "").trim().length > 0 || (target.setting || "").trim().length > 0;
+    if (hasContent && !confirm('Close "' + (target.title || "Untitled Story") + '"? (Use Save first to keep a file copy.)')) return;
+    stories.splice(idx, 1);
+    if (stories.length === 0) {
+      const s = blankStory("Untitled Story 1");
+      stories.push(s);
+      activeStoryId = s.id;
+    } else if (id === activeStoryId) {
+      activeStoryId = stories[Math.max(0, idx - 1)].id;
+    }
+    loadUIFromActive();
+    renderStoryTabs();
+    persistStories();
+  }
+
+  function renameActiveStory(val) {
+    const s = getActiveStory();
+    if (!s) return;
+    s.title = (val || "").slice(0, 80) || "Untitled Story";
+    const activeLabel = storyTabsEl && storyTabsEl.querySelector(".story-tab.active .story-tab-title");
+    if (activeLabel) activeLabel.textContent = s.title;
+    else renderStoryTabs();
+    schedulePersist();
+  }
+
+  function toggleEditor() {
+    if (!workspaceEl || !editorToggleBtn) return;
+    const hidden = workspaceEl.classList.toggle("editor-hidden");
+    editorToggleBtn.textContent = hidden ? "👁 Show Editor" : "👁 Hide Editor";
+  }
+
+  function changeTheme(themeName) {
+    document.documentElement.setAttribute("data-theme", themeName);
+    localStorage.setItem("sf_ui_theme", themeName);
+  }
+  const savedTheme = localStorage.getItem("sf_ui_theme") || "galaxy";
+  if (themeSelect) themeSelect.value = savedTheme;
+  changeTheme(savedTheme);
+
+  function switchTab(tabId, btnEl) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    const panel = document.getElementById(`tab-${tabId}`);
+    if (panel) panel.classList.add("active");
+    if (btnEl) btnEl.classList.add("active");
+  }
+
+  function updateWordCount(skipSync) {
+    const text = rawMarkdown.trim();
+    const count = text ? text.split(/\s+/).length : 0;
+    if (wordCount) wordCount.textContent = `${count} word${count === 1 ? "" : "s"}`;
+    if (!skipSync) {
+      const s = getActiveStory();
+      if (s) s.story = rawMarkdown;
+      schedulePersist();
+    }
+  }
+
+  [apiUrlInput, modelInput, tempInput, apiKeyInput].forEach(el => {
+    if (el) el.addEventListener("change", saveApiSettings);
+  });
+
+  [settingInput, plotInput, memoryInput, styleInput, examplesInput, historyInput, locationsInput, objectsInput].forEach(el => {
+    if (el) el.addEventListener("input", () => { syncActiveFromUI(); schedulePersist(); });
+  });
+  if (lengthSelect) {
+    lengthSelect.addEventListener("change", () => { syncActiveFromUI(); schedulePersist(); });
+  }
+
+  function renderCharacters() {
+    if (!characterList) return;
+    characterList.innerHTML = "";
+    if (charCount) charCount.textContent = characters.length;
+
+    characters.forEach((char, index) => {
+      const card = document.createElement("div");
+      card.className = "char-card";
+      card.innerHTML = `
+        <div class="char-header">
+          <div class="char-title-group">
+            <input type="text" value="${escapeHtml(char.name)}" placeholder="Name"
+              oninput="updateChar(${index}, 'name', this.value)" style="font-weight:600; max-width:120px;">
+            <input type="text" value="${escapeHtml(char.role)}" placeholder="Role / Archetype"
+              oninput="updateChar(${index}, 'role', this.value)">
+          </div>
+          <div class="char-controls">
+            <button type="button" class="ai-mini-btn" id="autoFillCharBtn_${index}" onclick="autoFillCharacter(${index})" title="Generate or complete this character's 6 fields using AI">✨ Auto-Fill</button>
+            <button type="button" class="icon-btn" onclick="toggleCharCollapse(${index})">${char.collapsed ? "▼" : "▲"}</button>
+            <button type="button" class="icon-btn danger" onclick="removeCharacter(${index})" title="Delete">✕</button>
+          </div>
+        </div>
+        <div class="char-body" style="display:${char.collapsed ? "none" : "block"}; margin-top:8px;">
+          <label>Physical Appearance</label>
+          <textarea class="field" rows="3" placeholder="Age, gender, build, height; hair, eyes, scars, tattoos, clothing; posture, gait, mannerisms..."
+            oninput="updateChar(${index}, 'appearance', this.value)">${escapeHtml(char.appearance)}</textarea>
+          <label>Personality Traits</label>
+          <textarea class="field" rows="3" placeholder="Core traits, social behavior, quirks and habits, strengths and flaws..."
+            oninput="updateChar(${index}, 'personality', this.value)">${escapeHtml(char.personality)}</textarea>
+          <label>Motivations and Goals</label>
+          <textarea class="field" rows="3" placeholder="What they want (now and long-term), what drives them, fears, what they avoid..."
+            oninput="updateChar(${index}, 'motivations', this.value)">${escapeHtml(char.motivations)}</textarea>
+          <label>Background and Context</label>
+          <textarea class="field" rows="3" placeholder="History that shaped them, role in the story, skills and expertise, status and occupation..."
+            oninput="updateChar(${index}, 'background', this.value)">${escapeHtml(char.background)}</textarea>
+          <label>Relationships with Other Characters</label>
+          <textarea class="field" rows="3" placeholder="Ties to other characters: alliances, rivalries, complicated dynamics..."
+            oninput="updateChar(${index}, 'relationships', this.value)">${escapeHtml(char.relationships)}</textarea>
+          <label>Voice and Speech Patterns</label>
+          <textarea class="field" rows="3" placeholder="Formal or casual, verbose or terse, phrases, accent, humor, example quotes..."
+            oninput="updateChar(${index}, 'voice', this.value)">${escapeHtml(char.voice)}</textarea>
+        </div>
+      `;
+      characterList.appendChild(card);
+    });
+  }
+
+  function afterCharMutation(rebuildDropdown) {
+    if (rebuildDropdown) refreshSpeakerDropdown();
+    syncActiveFromUI();
+    schedulePersist();
+  }
+
+  function addCharacterCard(data = {}) {
+    characters.push(normalizeChar(data));
+    renderCharacters();
+    afterCharMutation(true);
+  }
+
+  function updateChar(index, field, value) { characters[index][field] = value; afterCharMutation(field === "name"); }
+  function toggleCharCollapse(index) { characters[index].collapsed = !characters[index].collapsed; renderCharacters(); afterCharMutation(false); }
+  function removeCharacter(index) { characters.splice(index, 1); renderCharacters(); afterCharMutation(true); }
+
+  function formatCharactersForPrompt() {
+    const listed = characters.filter(c => (c.name || "").trim() || (c.role || "").trim());
+    if (listed.length === 0) return "No specific characters defined; introduce fitting characters as needed.";
+    return listed.map(c => {
+      const header = `- ${c.name || "Unnamed"}${c.role ? ` (${c.role})` : ""}`;
+      const details = [
+        c.appearance ? `  Physical Appearance: ${c.appearance}` : "",
+        c.personality ? `  Personality Traits: ${c.personality}` : "",
+        c.motivations ? `  Motivations and Goals: ${c.motivations}` : "",
+        c.background ? `  Background and Context: ${c.background}` : "",
+        c.relationships ? `  Relationships: ${c.relationships}` : "",
+        c.voice ? `  Voice and Speech: ${c.voice}` : ""
+      ].filter(Boolean).join("\n");
+      return details ? `${header}\n${details}` : header;
+    }).join("\n\n");
+  }
+
+  function saveSnapshot() {
+    historyStack.push(rawMarkdown);
+    if (historyStack.length > 30) historyStack.shift();
+    if (undoBtn) undoBtn.disabled = historyStack.length === 0;
+    syncActiveFromUI();
+    schedulePersist();
+  }
+
+  function undoLastTurn() {
+    if (historyStack.length === 0) return;
+    setStoryMarkdown(historyStack.pop());
+    if (undoBtn) undoBtn.disabled = historyStack.length === 0;
+    syncActiveFromUI();
+    schedulePersist();
+  }
+
+  function loadRandomPreset() {
+    const p = PRESETS[Math.floor(Math.random() * PRESETS.length)];
+    storyTitleInput.value = p.title;
+    renameActiveStory(p.title);
+    settingInput.value = p.setting;
+    plotInput.value = p.plot;
+    styleInput.value = p.style;
+    memoryInput.value = "";
+    examplesInput.value = "";
+    historyInput.value = "";
+    locationsInput.value = "";
+    objectsInput.value = "";
+    setStoryMarkdown(p.opening);
+
+    characters = p.characters.map(normalizeChar);
+    renderCharacters();
+    refreshSpeakerDropdown();
+
+    historyStack = [];
+    preLastAiSnapshot = null;
+    if (undoBtn) undoBtn.disabled = true;
+    if (retryBtn) retryBtn.disabled = true;
+    syncActiveFromUI();
+    schedulePersist();
+  }
+
+  function clearStory() {
+    if (!rawMarkdown.trim() || confirm("Clear the current story text?")) {
+      saveSnapshot();
+      setStoryMarkdown("");
+      preLastAiSnapshot = null;
+      if (retryBtn) retryBtn.disabled = true;
+      syncActiveFromUI();
+      schedulePersist();
+    }
+  }
+
+  async function runAIRequest(systemMsg, userPrompt, overrideTemp) {
+    const apiKey = apiKeyInput.value.trim();
+    const apiUrl = apiUrlInput.value.trim();
+    const model = modelInput.value.trim();
+    const temp = overrideTemp !== undefined ? overrideTemp : (parseFloat(tempInput.value) || 0.85);
+
+    if (!apiUrl) throw new Error("Please enter an API Endpoint in the AI Engine tab.");
+    if (!apiKey && !apiUrl.includes("localhost") && !apiUrl.includes("127.0.0.1")) {
+      throw new Error("Please enter an API key in the AI Engine tab.");
+    }
+
+    const res = await fetch(apiUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(apiKey ? { "Authorization": `Bearer ${apiKey}` } : {})
+      },
+      body: JSON.stringify({
+        model: model,
+        messages: [
+          { role: "system", content: systemMsg },
+          { role: "user", content: userPrompt }
+        ],
+        temperature: temp
+      })
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error?.message || `HTTP ${res.status}`);
+    }
+
+    const data = await res.json();
+    connDot.className = "status-dot ok";
+    connStatus.textContent = `Connected (${model})`;
+    return (data.choices?.[0]?.message?.content || "").trim();
+  }
+
+  async function autoFillCharacter(index) {
+    const c = characters[index];
+    if (!c) return;
+    const btn = document.getElementById(`autoFillCharBtn_${index}`);
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ Filling..."; }
+
+    const otherChars = characters
+      .filter((_, i) => i !== index && (characters[i].name || "").trim())
+      .map(o => `${o.name} (${o.role || "Character"})`)
+      .join(", ");
+
+    const sysMsg = "You are a DreamGen scenario designer creating rich, specific character sheets. Output ONLY valid JSON with keys: name, role, appearance, personality, motivations, background, relationships, voice. No markdown code fences or extra text.";
+    const prompt = `Create or complete a detailed character profile that fits seamlessly into this story scenario. Keep any existing details provided below and fill in all empty fields with vivid, concrete specifics (including 1-2 short example quotes in "voice").
+
+[EXISTING CHARACTER INPUTS]
+Name: ${c.name || "(invent a fitting name)"}
+Role: ${c.role || "(invent a fitting role)"}
+Appearance: ${c.appearance || ""}
+Personality: ${c.personality || ""}
+Motivations: ${c.motivations || ""}
+Background: ${c.background || ""}
+Relationships: ${c.relationships || ""}
+Voice: ${c.voice || ""}
+
+[OTHER CAST MEMBERS]
+${otherChars || "None yet."}
+
+[WORLD & PLOT CONTEXT]
+Plot: ${plotInput.value || "Not specified."}
+Setting: ${settingInput.value || "Not specified."}
+History: ${historyInput.value || "Not specified."}`;
+
+    try {
+      const raw = await runAIRequest(sysMsg, prompt, 0.85);
+      const jsonMatch = raw.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) throw new Error("AI did not return structured character data.");
+      const parsed = JSON.parse(jsonMatch[0]);
+
+      characters[index] = normalizeChar({
+        name: parsed.name || c.name,
+        role: parsed.role || c.role,
+        appearance: parsed.appearance || c.appearance,
+        personality: parsed.personality || c.personality,
+        motivations: parsed.motivations || c.motivations,
+        background: parsed.background || c.background,
+        relationships: parsed.relationships || c.relationships,
+        voice: parsed.voice || c.voice,
+        collapsed: false
+      });
+
+      renderCharacters();
+      refreshSpeakerDropdown();
+      syncActiveFromUI();
+      schedulePersist();
+    } catch (err) {
+      alert("Character Auto-Fill Error: " + err.message);
+    } finally {
+      const refreshedBtn = document.getElementById(`autoFillCharBtn_${index}`);
+      if (refreshedBtn) { refreshedBtn.disabled = false; refreshedBtn.textContent = "✨ Auto-Fill"; }
+    }
+  }
+
+  async function expandWorldField(fieldType) {
+    const isPlot = fieldType === "plot";
+    const targetEl = isPlot ? plotInput : settingInput;
+    const btn = document.getElementById(isPlot ? "expandPlotBtn" : "expandSettingBtn");
+    const seed = targetEl.value.trim();
+
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ Expanding..."; }
+
+    const sysMsg = isPlot
+      ? "You are a DreamGen scenario architect. Expand brief notes into a focused, medium-detail Plot (2 concise paragraphs or tight bullet points) establishing the initial situation, central conflict, stakes, and immediate tension without spoiling the ending. Output ONLY the Plot text."
+      : "You are a DreamGen worldbuilder. Expand brief notes into a crisp, atmospheric Setting (2 concise paragraphs or categorized bullets) covering physical atmosphere, social rules, and magic/tech constraints that impact the story. Output ONLY the Setting text.";
+
+    const prompt = `${isPlot ? "Expand this Plot" : "Expand this Setting"}:
+Current notes: ${seed || "(Empty — invent an intriguing premise based on the other fields below.)"}
+
+[OTHER CONTEXT]
+Plot: ${plotInput.value || "Not specified."}
+Setting: ${settingInput.value || "Not specified."}
+Cast: ${characters.map(c => c.name).filter(Boolean).join(", ") || "Not specified."}`;
+
+    try {
+      const expanded = await runAIRequest(sysMsg, prompt, 0.85);
+      if (expanded) {
+        targetEl.value = expanded;
+        syncActiveFromUI();
+        schedulePersist();
+      }
+    } catch (err) {
+      alert("Expand Error: " + err.message);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "✨ Expand"; }
+    }
+  }
+
+  async function generateIdea() {
+    setButtonsDisabled(true);
+    if (ideaBtn) ideaBtn.textContent = "⏳ Thinking...";
+
+    const recentContext = rawMarkdown.slice(-3000);
+    const hasStory = recentContext.trim().length > 0;
+    const currentDraft = userAction.value.trim();
+    const chosenFocus = speakerSelect ? speakerSelect.value : "auto";
+    const focusHint = chosenFocus !== "auto" ? ` Focus this beat on ${chosenFocus}.` : "";
+
+    const sysMsg = "You are a creative story co-pilot suggesting a compelling next beat for an interactive narrative. Output ONLY the suggested beat itself—no preamble, bullet lists, or commentary. You may use standard Markdown like *italics* for internal thought or emphasis.";
+    const ideaPrompt = hasStory
+      ? `Based on the scenario and recent story below, write ONE vivid, concrete next beat (1-2 sentences) that the author can insert right now—either an action, a line of dialogue, or a bracketed director note like [A sudden revelation shifts the tension].${focusHint}${currentDraft ? ` Avoid repeating this previous idea: "${currentDraft}"` : ""}
+
+[PLOT]
+${plotInput.value || "Not specified."}
+
+[SETTING]
+${settingInput.value || "Not specified."}
+
+[STICKY MEMORY]
+${memoryInput.value || "None."}
+
+[CHARACTERS]
+${formatCharactersForPrompt()}
+
+[RECENT STORY]
+${recentContext}`
+      : `The story hasn't started yet. Based on the scenario below, write ONE compelling opening hook or bracketed director note (1-2 sentences) to kick off the first scene.${focusHint}
+
+[PLOT]
+${plotInput.value || "Not specified."}
+
+[SETTING]
+${settingInput.value || "Not specified."}
+
+[CHARACTERS]
+${formatCharactersForPrompt()}`;
+
+    try {
+      const ideaText = await runAIRequest(sysMsg, ideaPrompt, 0.9);
+      if (ideaText) {
+        userAction.value = ideaText;
+        updateComposerClearBtn();
+        userAction.focus();
+      }
+    } catch (err) {
+      alert("Idea Generator Error: " + err.message);
+    } finally {
+      setButtonsDisabled(false);
+      if (ideaBtn) ideaBtn.textContent = "✨ Idea";
+    }
+  }
+
+  async function retryLastTurn() {
+    if (preLastAiSnapshot === null) return;
+    setStoryMarkdown(preLastAiSnapshot);
+    await generateTurn(true);
+  }
+
+  async function runAIStreamRequest(systemMsg, userPrompt, onChunk, overrideTemp, signal) {
+    const apiKey = apiKeyInput.value.trim();
+    const apiUrl = apiUrlInput.value.trim();
+    const model = modelInput.value.trim();
+    const temp = overrideTemp !== undefined ? overrideTemp : (parseFloat(tempInput.value) || 0.85);
+
+    if (!apiUrl) throw new Error("Please enter an API Endpoint in the AI Engine tab.");
+    if (!apiKey && !apiUrl.includes("localhost") && !apiUrl.includes("127.0.0.1")) {
+      throw new Error("Please enter an API key in the AI Engine tab.");
+    }
+
+    const res = await fetch(apiUrl, {
+      method: "POST",
+      signal,
+      headers: {
+        "Content-Type": "application/json",
+        ...(apiKey ? { "Authorization": `Bearer ${apiKey}` } : {})
+      },
+      body: JSON.stringify({
+        model: model,
+        messages: [
+          { role: "system", content: systemMsg },
+          { role: "user", content: userPrompt }
+        ],
+        temperature: temp,
+        stream: true
+      })
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error?.message || `HTTP ${res.status}`);
+    }
+
+    connDot.className = "status-dot ok";
+    connStatus.textContent = `Connected (${model})`;
+
+    const ctype = (res.headers.get("content-type") || "").toLowerCase();
+    if (!res.body || (!ctype.includes("text/event-stream") && ctype.includes("application/json"))) {
+      const data = await res.json();
+      const text = (data.choices?.[0]?.message?.content || "").trim();
+      if (onChunk && text) onChunk(text);
+      return text;
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    let buffer = "";
+    let fullText = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() || "";
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed || !trimmed.startsWith("data:")) continue;
+        const payload = trimmed.slice(5).trim();
+        if (payload === "[DONE]") continue;
+        try {
+          const parsed = JSON.parse(payload);
+          const delta = parsed.choices?.[0]?.delta?.content || parsed.choices?.[0]?.text || "";
+          if (delta) {
+            fullText += delta;
+            if (onChunk) onChunk(fullText);
+          }
+        } catch {}
+      }
+    }
+    return fullText.trim();
+  }
+
+  async function generateTurn(isRetry) {
+    if (isStreamingNow && activeAbortController) {
+      activeAbortController.abort();
+      return;
+    }
+    if (isRawMode && storyLog) rawMarkdown = storyLog.innerText;
+    const currentText = rawMarkdown.trim();
+    const actionText = userAction.value.trim();
+
+    if (!isRetry) {
+      saveSnapshot();
+      if (actionText) {
+        const isDirectorNote = actionText.startsWith("[") && actionText.endsWith("]");
+        if (!isDirectorNote) {
+          const updated = currentText ? `${currentText}\n\n${actionText}` : actionText;
+          setStoryMarkdown(updated);
+        }
+      }
+      preLastAiSnapshot = rawMarkdown;
+      syncActiveFromUI();
+    }
+
+    const directorDirective = (actionText.startsWith("[") && actionText.endsWith("]"))
+      ? `\n[DIRECTOR INSTRUCTION FOR THIS BEAT]\n${actionText.slice(1, -1)}`
+      : "";
+
+    const chosenFocus = speakerSelect ? speakerSelect.value : "auto";
+    const focusDirective = chosenFocus === "Narrator"
+      ? "\n[BEAT FOCUS]\nFocus this segment on atmospheric narration, environment, and scene progression."
+      : (chosenFocus !== "auto"
+        ? `\n[BEAT FOCUS]\nCenter this segment on ${chosenFocus}'s actions, perspective, and dialogue.`
+        : "");
+
+    if (!isRetry) {
+      userAction.value = "";
+      updateComposerClearBtn();
+    }
+
+    setButtonsDisabled(true);
+    if (continueBtn) continueBtn.textContent = "⏳ Writing...";
+
+    const recentContext = rawMarkdown.slice(-4500);
+    const sysMsg = "You are a collaborative fiction writer continuing an interactive story. Match the established voice, POV, and pacing. Use standard Markdown (*italics*, **bold**) naturally. Never summarize, moralize, or break character.";
+
+    const prompt = `Continue the story seamlessly. Keep every character true to their defined personality, appearance, voice, and hidden goals.
+
+[PLOT]
+${plotInput.value || "Let the story develop naturally from character interactions."}
+
+[SETTING]
+${settingInput.value || "Not specified."}
+
+[HISTORY]
+${historyInput.value || "Not specified."}
+
+[LOCATIONS]
+${locationsInput.value || "Not specified."}
+
+[OBJECTS]
+${objectsInput.value || "Not specified."}
+
+[CHARACTERS]
+${formatCharactersForPrompt()}
+
+[STICKY MEMORY — PINNED FACTS]
+${memoryInput.value || "None."}
+
+[STYLE & EXAMPLES]
+Style: ${styleInput.value || "Immersive, vivid prose."}
+Target Length: ${lengthSelect.value}
+${examplesInput.value.trim() ? `\nStyle & Formatting Examples (mirror this exact voice and formatting):\n${examplesInput.value.trim()}` : ""}
+${focusDirective}${directorDirective}
+
+[STORY SO FAR]
+${recentContext || "(Begin the opening scene based on the Setting, Plot, and Characters above.)"}`;
+
+    const baseStory = rawMarkdown;
+    const sep = baseStory.trim().length > 0 ? "\n\n" : "";
+    isStreamingNow = true;
+    activeAbortController = new AbortController();
+
+    if (continueBtn) {
+      continueBtn.disabled = false;
+      continueBtn.classList.add("stop-btn");
+      continueBtn.textContent = "⏹ Stop";
+    }
+
+    try {
+      const generatedText = await runAIStreamRequest(sysMsg, prompt, (partial) => {
+        setStoryMarkdown(baseStory + sep + partial, true);
+        if (displayPrefs.layout === "cards" && storyCardsEl) {
+          storyCardsEl.scrollTop = storyCardsEl.scrollHeight;
+        } else if (storyLog) {
+          storyLog.scrollTop = storyLog.scrollHeight;
+        }
+      }, undefined, activeAbortController.signal);
+
+      isStreamingNow = false;
+      if (generatedText) {
+        setStoryMarkdown(baseStory + sep + generatedText);
+      } else {
+        setStoryMarkdown(rawMarkdown);
+      }
+      if (retryBtn) retryBtn.disabled = false;
+      syncActiveFromUI();
+      schedulePersist();
+    } catch (err) {
+      isStreamingNow = false;
+      setStoryMarkdown(rawMarkdown);
+      if (err.name !== "AbortError") {
+        alert("AI Generation Error: " + err.message);
+      } else {
+        syncActiveFromUI();
+        schedulePersist();
+      }
+    } finally {
+      isStreamingNow = false;
+      activeAbortController = null;
+      setButtonsDisabled(false);
+      if (continueBtn) {
+        continueBtn.classList.remove("stop-btn");
+        continueBtn.textContent = "▶ Continue";
+      }
+    }
+  }
+
+  function setButtonsDisabled(state) {
+    if (continueBtn) continueBtn.disabled = state;
+    if (ideaBtn) ideaBtn.disabled = state;
+    if (retryBtn) retryBtn.disabled = state || preLastAiSnapshot === null;
+    if (undoBtn) undoBtn.disabled = state || historyStack.length === 0;
+    if (storyTabsEl) storyTabsEl.querySelectorAll("button").forEach(b => b.disabled = state);
+    if (newStoryBtn) newStoryBtn.disabled = state;
+  }
+
+  function downloadBlob(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  function downloadJson(filename, obj) {
+    downloadBlob(filename, JSON.stringify(obj, null, 2), "application/json");
+  }
+
+  function safeTitle(s) {
+    return (s || "story").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "story";
+  }
+
+  function exportScenario() {
+    syncActiveFromUI();
+    const s = getActiveStory();
+    if (!s) return;
+    downloadJson(safeTitle(s.title) + ".json", {
+      app: "storyforge-studio",
+      version: 4,
+      title: s.title,
+      setting: s.setting,
+      plot: s.plot,
+      memory: s.memory,
+      style: s.style,
+      examples: s.examples,
+      history: s.history,
+      locations: s.locations,
+      objects: s.objects,
+      length: s.length,
+      characters: s.characters,
+      story: s.story
+    });
+  }
+
+  function exportMarkdown() {
+    syncActiveFromUI();
+    const s = getActiveStory();
+    if (!s) return;
+    const mdDoc = `# ${s.title || "Untitled Story"}\n\n${s.story || ""}`;
+    downloadBlob(safeTitle(s.title) + ".md", mdDoc, "text/markdown;charset=utf-8");
+  }
+
+  function exportAllStories() {
+    syncActiveFromUI();
+    downloadJson("storyforge-all-stories.json", {
+      app: "storyforge-studio",
+      version: 4,
+      exportedAt: new Date().toISOString(),
+      stories: stories
+    });
+  }
+
+  function importScenario(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const rawText = e.target.result;
+        if (/\.md$|\.txt$/i.test(file.name)) {
+          const titleMatch = rawText.match(/^#\s+(.+)\n+/);
+          createNewStory({
+            title: titleMatch ? titleMatch[1].trim() : file.name.replace(/\.(md|txt)$/i, ""),
+            story: titleMatch ? rawText.slice(titleMatch[0].length) : rawText
+          });
+        } else {
+          const data = JSON.parse(rawText);
+          if (Array.isArray(data.stories)) {
+            syncActiveFromUI();
+            data.stories.forEach((s, i) => {
+              stories.push({
+                id: uid(),
+                title: (s.title || ("Imported " + (i + 1))).slice(0, 80),
+                setting: s.setting || "",
+                plot: s.plot || "",
+                memory: s.memory || "",
+                style: s.style || "",
+                examples: s.examples || "",
+                history: s.history || "",
+                locations: s.locations || "",
+                objects: s.objects || "",
+                length: s.length || "2 detailed paragraphs (around 130-180 words)",
+                characters: Array.isArray(s.characters) ? s.characters.map(normalizeChar) : [],
+                story: s.story || "",
+                historyStack: [],
+                preLastAiSnapshot: null
+              });
+            });
+            activeStoryId = stories[stories.length - 1].id;
+            loadUIFromActive();
+            renderStoryTabs();
+            persistStories();
+          } else {
+            createNewStory({
+              title: data.title || file.name.replace(/\.json$/i, ""),
+              setting: data.setting || "",
+              plot: data.plot || "",
+              memory: data.memory || "",
+              style: data.style || "",
+              examples: data.examples || "",
+              history: data.history || "",
+              locations: data.locations || "",
+              objects: data.objects || "",
+              length: data.length,
+              characters: Array.isArray(data.characters) ? data.characters.map(normalizeChar) : undefined,
+              story: data.story || ""
+            });
+          }
+        }
+      } catch {
+        alert("Invalid scenario or Markdown file.");
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
+
+  if (userAction) {
+    userAction.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        generateTurn(false);
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
+        e.preventDefault();
+        wrapSelection("**", "**");
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "i") {
+        e.preventDefault();
+        wrapSelection("*", "*");
+      }
+    });
+  }
+
+  Object.assign(window, {
+    changeTheme,
+    loadRandomPreset,
+    exportScenario,
+    exportMarkdown,
+    exportAllStories,
+    importScenario,
+    createNewStory,
+    renameActiveStory,
+    toggleEditor,
+    toggleMarkdownMode,
+    toggleDisplayBar,
+    setDisplayPref,
+    toggleDisplayBool,
+    adjustFontSize,
+    editStoryCard,
+    saveStoryCard,
+    deleteStoryCard,
+    renderCardsView,
+    enterRawEditMode,
+    exitRawEditMode,
+    onStoryInput,
+    wrapSelection,
+    insertDivider,
+    updateWordCount,
+    updateComposerClearBtn,
+    clearComposerInput,
+    applyProviderPreset,
+    detectLocalModels,
+    autoFillCharacter,
+    expandWorldField,
+    generateIdea,
+    generateTurn,
+    retryLastTurn,
+    undoLastTurn,
+    clearStory,
+    switchTab,
+    addCharacterCard,
+    updateChar,
+    toggleCharCollapse,
+    removeCharacter
+  });
+
+  loadDisplayPrefs();
+  applyDisplayPrefs();
+  restoreApiSettings();
+  if (!restoreStories()) {
+    stories = [blankStory("Untitled Story 1")];
+    activeStoryId = stories[0].id;
+  }
+  loadUIFromActive();
+  renderStoryTabs();
+  updateComposerClearBtn();
+})();
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
