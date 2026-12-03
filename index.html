@@ -714,6 +714,187 @@
     }
     .icon-btn { padding: 4px 8px; font-size: 0.76rem; }
     .hint { font-size: 0.76rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+    :root {
+      --dialogue-color: #f6d38b;
+    }
+    [data-theme="parchment"] {
+      --dialogue-color: #8a4b1f;
+    }
+    [data-theme="midnight"] {
+      --dialogue-color: #93d5ff;
+    }
+    [data-theme="forest"] {
+      --dialogue-color: #a7f3d0;
+    }
+
+    /* Collapsible Reading & Display Bar */
+    .display-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.78rem;
+    }
+    .display-bar.open { display: flex; }
+    .display-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 6px;
+    }
+    .display-group select {
+      width: auto;
+      padding: 2px 6px;
+      font-size: 0.76rem;
+      border: none;
+      background: transparent;
+    }
+    .disp-btn {
+      padding: 3px 7px;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+    }
+    .disp-btn:hover { color: var(--text); background: rgba(255,255,255,0.08); }
+    .disp-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Typography, Dialogue Highlight & Novel Indentation */
+    #storyLog, #storyCards {
+      --story-font: 'Lora', Georgia, serif;
+      --story-size: 17px;
+      --story-lh: 1.8;
+    }
+    #storyLog {
+      font-family: var(--story-font);
+      font-size: var(--story-size);
+      line-height: var(--story-lh);
+    }
+    #storyLog[data-dialogue="on"] .dialogue-text,
+    #storyCards[data-dialogue="on"] .dialogue-text {
+      color: var(--dialogue-color);
+    }
+    #storyLog[data-indent="on"] p,
+    #storyCards[data-indent="on"] .story-card-body p {
+      text-indent: 1.6em;
+      margin-bottom: 0.5em;
+    }
+    #storyLog[data-indent="on"] p:first-child,
+    #storyCards[data-indent="on"] .story-card-body p:first-child {
+      text-indent: 0;
+    }
+
+    /* Cards Layout Mode */
+    #storyCards {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 380px;
+      max-height: 580px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      padding-right: 2px;
+    }
+    .story-cards-empty {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      color: var(--muted);
+      font-style: italic;
+      font-family: var(--story-font);
+      font-size: var(--story-size);
+    }
+    .story-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: border-color 0.15s;
+    }
+    .story-card:hover {
+      border-color: rgba(155, 123, 255, 0.35);
+    }
+    .story-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .story-card-actions {
+      display: flex;
+      gap: 4px;
+    }
+    .story-card-body {
+      font-family: var(--story-font);
+      font-size: var(--story-size);
+      line-height: var(--story-lh);
+      color: var(--story-text);
+    }
+    .story-card-body p { margin: 0 0 0.8em 0; }
+    .story-card-body p:last-child { margin-bottom: 0; }
+    .story-card-body strong { font-weight: 700; color: var(--text); }
+    .story-card-body em { font-style: italic; }
+    .story-card-body blockquote {
+      margin: 0.6em 0;
+      padding: 4px 12px;
+      border-left: 3px solid var(--accent);
+      color: var(--muted);
+      font-style: italic;
+    }
+    .story-card-edit-area {
+      width: 100%;
+      min-height: 90px;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .story-card-edit-btns {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      justify-content: flex-end;
+    }
+
+    /* Stop Streaming Button & Cursor */
+    button.stop-btn {
+      background: var(--danger) !important;
+      border-color: var(--danger) !important;
+      color: #fff !important;
+    }
+    .streaming-cursor::after {
+      content: "▍";
+      display: inline-block;
+      margin-left: 2px;
+      color: var(--accent);
+      animation: blinkCursor 0.8s steps(2, start) infinite;
+    }
+    @keyframes blinkCursor {
+      to { visibility: hidden; }
+    }
+
   </style>
   <meta name="theme-color" content="#070811">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -769,9 +950,40 @@
       <div class="story-header">
         <input id="storyTitleInput" class="story-title-input" value="Untitled Story" oninput="renameActiveStory(this.value)" placeholder="Story title..." maxlength="80">
         <div style="display:flex;align-items:center;gap:8px;">
+          <button class="icon-btn" onclick="toggleDisplayBar()" id="displayToggleBtn" title="Typography, layout &amp; reading controls">Aa Display</button>
           <button class="icon-btn" onclick="toggleMarkdownMode()" id="mdViewToggleBtn" title="Switch between rendered Markdown and raw Markdown text">📝 Raw MD</button>
           <button class="icon-btn" onclick="toggleEditor()" id="editorToggleBtn" title="Hide/show the scenario editor for distraction-free reading">👁 Hide Editor</button>
           <span id="wordCount">0 words</span>
+        </div>
+      </div>
+
+      <div class="display-bar" id="displayBar">
+        <div class="display-group" title="Layout Style">
+          <button type="button" class="disp-btn" id="layoutBookBtn" onclick="setDisplayPref('layout', 'book')">📖 Book</button>
+          <button type="button" class="disp-btn" id="layoutCardsBtn" onclick="setDisplayPref('layout', 'cards')">🃏 Cards</button>
+        </div>
+        <div class="display-group" title="Font Family">
+          <select id="fontSelect" onchange="setDisplayPref('font', this.value)">
+            <option value="serif">Lora (Serif)</option>
+            <option value="sans">Inter (Sans)</option>
+            <option value="classic">Georgia (Classic)</option>
+          </select>
+        </div>
+        <div class="display-group" title="Font Size">
+          <button type="button" class="disp-btn" onclick="adjustFontSize(-1)">A-</button>
+          <span id="fontSizeLabel" style="font-size:0.74rem; color:var(--muted); min-width:30px; text-align:center;">17px</span>
+          <button type="button" class="disp-btn" onclick="adjustFontSize(1)">A+</button>
+        </div>
+        <div class="display-group" title="Line Spacing">
+          <select id="lhSelect" onchange="setDisplayPref('lh', parseFloat(this.value))">
+            <option value="1.5">Compact</option>
+            <option value="1.8" selected>Normal</option>
+            <option value="2.1">Relaxed</option>
+          </select>
+        </div>
+        <div class="display-group">
+          <button type="button" class="disp-btn" id="dialogueToggleBtn" onclick="toggleDisplayBool('dialogue')" title="Highlight spoken dialogue in a distinct color">💬 Dialogue</button>
+          <button type="button" class="disp-btn" id="indentToggleBtn" onclick="toggleDisplayBool('indent')" title="Novel-style first-line paragraph indentation">¶ Indent</button>
         </div>
       </div>
 
@@ -779,6 +991,7 @@
            onfocus="enterRawEditMode()"
            onblur="exitRawEditMode()"
            oninput="onStoryInput()"></div>
+      <div id="storyCards"></div>
 
       <div class="composer-box">
         <div class="md-toolbar">
@@ -1093,7 +1306,9 @@
       .replace(/__([^_]+)__/g, "<strong>$1</strong>")
       .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>")
       .replace(/(^|[^_])_([^_\n]+)_(?!_)/g, "$1<em>$2</em>")
-      .replace(/~~([^~]+)~~/g, "<del>$1</del>");
+      .replace(/~~([^~]+)~~/g, "<del>$1</del>")
+      .replace(/&quot;((?:(?!&quot;).)+?)&quot;/g, '<span class="dialogue-text">&quot;$1&quot;</span>')
+      .replace(/“([^”]+)”/g, '<span class="dialogue-text">“$1”</span>');
   }
 
   function markdownToHtml(md) {
@@ -1161,6 +1376,160 @@
     return out.join("");
   }
 
+  const DISPLAY_KEY = "storyforge_display_prefs_v1";
+  const storyCardsEl = document.getElementById("storyCards");
+  const displayBarEl = document.getElementById("displayBar");
+  let activeAbortController = null;
+  let isStreamingNow = false;
+  let displayPrefs = { layout: "book", font: "serif", size: 17, lh: 1.8, dialogue: true, indent: false };
+
+  function loadDisplayPrefs() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(DISPLAY_KEY) || "null");
+      if (saved && typeof saved === "object") displayPrefs = Object.assign(displayPrefs, saved);
+    } catch {}
+  }
+
+  function saveDisplayPrefs() {
+    try { localStorage.setItem(DISPLAY_KEY, JSON.stringify(displayPrefs)); } catch {}
+  }
+
+  function toggleDisplayBar() {
+    if (!displayBarEl) return;
+    displayBarEl.classList.toggle("open");
+  }
+
+  function setDisplayPref(key, val) {
+    displayPrefs[key] = val;
+    saveDisplayPrefs();
+    applyDisplayPrefs();
+  }
+
+  function toggleDisplayBool(key) {
+    displayPrefs[key] = !displayPrefs[key];
+    saveDisplayPrefs();
+    applyDisplayPrefs();
+  }
+
+  function adjustFontSize(delta) {
+    displayPrefs.size = Math.max(13, Math.min(26, (displayPrefs.size || 17) + delta));
+    saveDisplayPrefs();
+    applyDisplayPrefs();
+  }
+
+  function applyDisplayPrefs() {
+    const fontMap = {
+      serif: "'Lora', Georgia, serif",
+      sans: "'Inter', system-ui, -apple-system, sans-serif",
+      classic: "Georgia, 'Times New Roman', serif"
+    };
+    const fontVal = fontMap[displayPrefs.font] || fontMap.serif;
+    const sizeVal = (displayPrefs.size || 17) + "px";
+    const lhVal = String(displayPrefs.lh || 1.8);
+
+    [storyLog, storyCardsEl].forEach(el => {
+      if (!el) return;
+      el.style.setProperty("--story-font", fontVal);
+      el.style.setProperty("--story-size", sizeVal);
+      el.style.setProperty("--story-lh", lhVal);
+      el.setAttribute("data-dialogue", displayPrefs.dialogue ? "on" : "off");
+      el.setAttribute("data-indent", displayPrefs.indent ? "on" : "off");
+    });
+
+    const isCards = displayPrefs.layout === "cards" && !forceRawLock;
+    if (storyLog) storyLog.style.display = isCards ? "none" : "block";
+    if (storyCardsEl) storyCardsEl.style.display = isCards ? "flex" : "none";
+
+    const bookBtn = document.getElementById("layoutBookBtn");
+    const cardsBtn = document.getElementById("layoutCardsBtn");
+    const fontSel = document.getElementById("fontSelect");
+    const sizeLbl = document.getElementById("fontSizeLabel");
+    const lhSel = document.getElementById("lhSelect");
+    const dlgBtn = document.getElementById("dialogueToggleBtn");
+    const indBtn = document.getElementById("indentToggleBtn");
+
+    if (bookBtn) bookBtn.classList.toggle("active", displayPrefs.layout !== "cards");
+    if (cardsBtn) cardsBtn.classList.toggle("active", displayPrefs.layout === "cards");
+    if (fontSel) fontSel.value = displayPrefs.font || "serif";
+    if (sizeLbl) sizeLbl.textContent = sizeVal;
+    if (lhSel) lhSel.value = lhVal;
+    if (dlgBtn) dlgBtn.classList.toggle("active", !!displayPrefs.dialogue);
+    if (indBtn) indBtn.classList.toggle("active", !!displayPrefs.indent);
+
+    if (isCards) renderCardsView();
+  }
+
+  function getStoryBlocks() {
+    const trimmed = (rawMarkdown || "").trim();
+    if (!trimmed) return [];
+    return trimmed.split(/\n\s*\n+/).map(b => b.trim()).filter(Boolean);
+  }
+
+  function renderCardsView() {
+    if (!storyCardsEl) return;
+    const blocks = getStoryBlocks();
+    storyCardsEl.innerHTML = "";
+    if (blocks.length === 0) {
+      storyCardsEl.innerHTML = '<div class="story-cards-empty">Your story begins here. Load a preset, set up your world and cast, or write your first beat below...</div>';
+      return;
+    }
+    blocks.forEach((block, idx) => {
+      const card = document.createElement("div");
+      card.className = "story-card";
+      card.dataset.index = idx;
+      const isLastStreaming = isStreamingNow && idx === blocks.length - 1;
+      card.innerHTML = `
+        <div class="story-card-top">
+          <span>Beat #${idx + 1}</span>
+          <div class="story-card-actions">
+            <button type="button" class="icon-btn" onclick="editStoryCard(${idx})" title="Edit this beat">✏️</button>
+            <button type="button" class="icon-btn danger" onclick="deleteStoryCard(${idx})" title="Delete this beat">🗑️</button>
+          </div>
+        </div>
+        <div class="story-card-body${isLastStreaming ? " streaming-cursor" : ""}">${markdownToHtml(block)}</div>
+      `;
+      storyCardsEl.appendChild(card);
+    });
+  }
+
+  function editStoryCard(idx) {
+    if (isStreamingNow || !storyCardsEl) return;
+    const blocks = getStoryBlocks();
+    if (idx < 0 || idx >= blocks.length) return;
+    const card = storyCardsEl.querySelector(`.story-card[data-index="${idx}"]`);
+    if (!card) return;
+    const body = card.querySelector(".story-card-body");
+    body.innerHTML = `
+      <textarea class="story-card-edit-area" id="cardEditArea_${idx}">${escapeHtml(blocks[idx])}</textarea>
+      <div class="story-card-edit-btns">
+        <button type="button" class="icon-btn" onclick="renderCardsView()">Cancel</button>
+        <button type="button" class="icon-btn primary" onclick="saveStoryCard(${idx})">Save</button>
+      </div>
+    `;
+    const ta = document.getElementById(`cardEditArea_${idx}`);
+    if (ta) ta.focus();
+  }
+
+  function saveStoryCard(idx) {
+    const ta = document.getElementById(`cardEditArea_${idx}`);
+    if (!ta) return;
+    const blocks = getStoryBlocks();
+    saveSnapshot();
+    const newText = ta.value.trim();
+    if (newText) blocks[idx] = newText;
+    else blocks.splice(idx, 1);
+    setStoryMarkdown(blocks.join("\n\n"));
+  }
+
+  function deleteStoryCard(idx) {
+    if (isStreamingNow) return;
+    const blocks = getStoryBlocks();
+    if (idx < 0 || idx >= blocks.length) return;
+    saveSnapshot();
+    blocks.splice(idx, 1);
+    setStoryMarkdown(blocks.join("\n\n"));
+  }
+
   function setStoryMarkdown(md, skipSync) {
     rawMarkdown = md || "";
     if (!storyLog) return;
@@ -1170,6 +1539,12 @@
     } else {
       storyLog.classList.remove("raw-editing");
       storyLog.innerHTML = markdownToHtml(rawMarkdown);
+      if (isStreamingNow && storyLog.lastElementChild) {
+        storyLog.lastElementChild.classList.add("streaming-cursor");
+      }
+    }
+    if (displayPrefs.layout === "cards" && !forceRawLock) {
+      renderCardsView();
     }
     updateWordCount(skipSync);
   }
@@ -1207,6 +1582,7 @@
       storyLog.innerHTML = markdownToHtml(rawMarkdown);
       if (mdViewToggleBtn) mdViewToggleBtn.textContent = "📝 Raw MD";
     }
+    applyDisplayPrefs();
   }
 
   function onStoryInput() {
@@ -1325,7 +1701,7 @@
         detectedModelsList.appendChild(opt);
       });
 
-      if (list.length > 0 && !list.includes(modelInput.value.trim())) {
+      if (list.length > 0 && !modelInput.value.trim()) {
         modelInput.value = list[0];
         saveApiSettings();
       }
@@ -1926,7 +2302,86 @@ ${formatCharactersForPrompt()}`;
     await generateTurn(true);
   }
 
+  async function runAIStreamRequest(systemMsg, userPrompt, onChunk, overrideTemp, signal) {
+    const apiKey = apiKeyInput.value.trim();
+    const apiUrl = apiUrlInput.value.trim();
+    const model = modelInput.value.trim();
+    const temp = overrideTemp !== undefined ? overrideTemp : (parseFloat(tempInput.value) || 0.85);
+
+    if (!apiUrl) throw new Error("Please enter an API Endpoint in the AI Engine tab.");
+    if (!apiKey && !apiUrl.includes("localhost") && !apiUrl.includes("127.0.0.1")) {
+      throw new Error("Please enter an API key in the AI Engine tab.");
+    }
+
+    const res = await fetch(apiUrl, {
+      method: "POST",
+      signal,
+      headers: {
+        "Content-Type": "application/json",
+        ...(apiKey ? { "Authorization": `Bearer ${apiKey}` } : {})
+      },
+      body: JSON.stringify({
+        model: model,
+        messages: [
+          { role: "system", content: systemMsg },
+          { role: "user", content: userPrompt }
+        ],
+        temperature: temp,
+        stream: true
+      })
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error?.message || `HTTP ${res.status}`);
+    }
+
+    connDot.className = "status-dot ok";
+    connStatus.textContent = `Connected (${model})`;
+
+    const ctype = (res.headers.get("content-type") || "").toLowerCase();
+    if (!res.body || (!ctype.includes("text/event-stream") && ctype.includes("application/json"))) {
+      const data = await res.json();
+      const text = (data.choices?.[0]?.message?.content || "").trim();
+      if (onChunk && text) onChunk(text);
+      return text;
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    let buffer = "";
+    let fullText = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() || "";
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed || !trimmed.startsWith("data:")) continue;
+        const payload = trimmed.slice(5).trim();
+        if (payload === "[DONE]") continue;
+        try {
+          const parsed = JSON.parse(payload);
+          const delta = parsed.choices?.[0]?.delta?.content || parsed.choices?.[0]?.text || "";
+          if (delta) {
+            fullText += delta;
+            if (onChunk) onChunk(fullText);
+          }
+        } catch {}
+      }
+    }
+    return fullText.trim();
+  }
+
   async function generateTurn(isRetry) {
+    if (isStreamingNow && activeAbortController) {
+      activeAbortController.abort();
+      return;
+    }
     if (isRawMode && storyLog) rawMarkdown = storyLog.innerText;
     const currentText = rawMarkdown.trim();
     const actionText = userAction.value.trim();
@@ -1998,20 +2453,53 @@ ${focusDirective}${directorDirective}
 [STORY SO FAR]
 ${recentContext || "(Begin the opening scene based on the Setting, Plot, and Characters above.)"}`;
 
-    try {
-      const needsSeparator = rawMarkdown.trim().length > 0;
-      const generatedText = await runAIRequest(sysMsg, prompt);
-      setStoryMarkdown(rawMarkdown + (needsSeparator ? "\n\n" : "") + generatedText);
+    const baseStory = rawMarkdown;
+    const sep = baseStory.trim().length > 0 ? "\n\n" : "";
+    isStreamingNow = true;
+    activeAbortController = new AbortController();
 
-      storyLog.scrollTop = storyLog.scrollHeight;
+    if (continueBtn) {
+      continueBtn.disabled = false;
+      continueBtn.classList.add("stop-btn");
+      continueBtn.textContent = "⏹ Stop";
+    }
+
+    try {
+      const generatedText = await runAIStreamRequest(sysMsg, prompt, (partial) => {
+        setStoryMarkdown(baseStory + sep + partial, true);
+        if (displayPrefs.layout === "cards" && storyCardsEl) {
+          storyCardsEl.scrollTop = storyCardsEl.scrollHeight;
+        } else if (storyLog) {
+          storyLog.scrollTop = storyLog.scrollHeight;
+        }
+      }, undefined, activeAbortController.signal);
+
+      isStreamingNow = false;
+      if (generatedText) {
+        setStoryMarkdown(baseStory + sep + generatedText);
+      } else {
+        setStoryMarkdown(rawMarkdown);
+      }
       if (retryBtn) retryBtn.disabled = false;
       syncActiveFromUI();
       schedulePersist();
     } catch (err) {
-      alert("AI Generation Error: " + err.message);
+      isStreamingNow = false;
+      setStoryMarkdown(rawMarkdown);
+      if (err.name !== "AbortError") {
+        alert("AI Generation Error: " + err.message);
+      } else {
+        syncActiveFromUI();
+        schedulePersist();
+      }
     } finally {
+      isStreamingNow = false;
+      activeAbortController = null;
       setButtonsDisabled(false);
-      if (continueBtn) continueBtn.textContent = "▶ Continue";
+      if (continueBtn) {
+        continueBtn.classList.remove("stop-btn");
+        continueBtn.textContent = "▶ Continue";
+      }
     }
   }
 
@@ -2172,6 +2660,14 @@ ${recentContext || "(Begin the opening scene based on the Setting, Plot, and Cha
     renameActiveStory,
     toggleEditor,
     toggleMarkdownMode,
+    toggleDisplayBar,
+    setDisplayPref,
+    toggleDisplayBool,
+    adjustFontSize,
+    editStoryCard,
+    saveStoryCard,
+    deleteStoryCard,
+    renderCardsView,
     enterRawEditMode,
     exitRawEditMode,
     onStoryInput,
@@ -2196,6 +2692,8 @@ ${recentContext || "(Begin the opening scene based on the Setting, Plot, and Cha
     removeCharacter
   });
 
+  loadDisplayPrefs();
+  applyDisplayPrefs();
   restoreApiSettings();
   if (!restoreStories()) {
     stories = [blankStory("Untitled Story 1")];
