@@ -774,7 +774,7 @@
     }
 
     /* Typography, Dialogue Highlight & Novel Indentation */
-    #storyLog, #storyCards {
+    #storyLog, #storyCards, #storySingle {
       --story-font: 'Lora', Georgia, serif;
       --story-size: 17px;
       --story-lh: 1.8;
@@ -785,17 +785,93 @@
       line-height: var(--story-lh);
     }
     #storyLog[data-dialogue="on"] .dialogue-text,
-    #storyCards[data-dialogue="on"] .dialogue-text {
+    #storyCards[data-dialogue="on"] .dialogue-text,
+    #storySingle[data-dialogue="on"] .dialogue-text {
       color: var(--dialogue-color);
     }
     #storyLog[data-indent="on"] p,
-    #storyCards[data-indent="on"] .story-card-body p {
+    #storyCards[data-indent="on"] .story-card-body p,
+    #storySingle[data-indent="on"] .single-para-body p {
       text-indent: 1.6em;
       margin-bottom: 0.5em;
     }
     #storyLog[data-indent="on"] p:first-child,
     #storyCards[data-indent="on"] .story-card-body p:first-child {
       text-indent: 0;
+    }
+
+    /* One Paragraph at a Time (Single Focus) Mode */
+    #storySingle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      min-height: 380px;
+      max-height: 580px;
+      margin-bottom: 12px;
+      touch-action: pan-y;
+    }
+    .single-para-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .single-para-body {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-family: var(--story-font);
+      font-size: var(--story-size);
+      line-height: var(--story-lh);
+      color: var(--story-text);
+      padding: 8px 4px;
+    }
+    .single-para-body p { margin: 0 0 0.8em 0; }
+    .single-para-body p:last-child { margin-bottom: 0; }
+    .single-para-body strong { font-weight: 700; color: var(--text); }
+    .single-para-body em { font-style: italic; }
+    .single-para-body blockquote {
+      margin: 0.6em 0;
+      padding: 4px 12px;
+      border-left: 3px solid var(--accent);
+      color: var(--muted);
+      font-style: italic;
+    }
+    .single-para-empty {
+      color: var(--muted);
+      font-style: italic;
+      text-align: center;
+      padding: 20px;
+    }
+    .single-para-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .single-para-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .single-para-counter {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
     }
 
     /* Cards Layout Mode */
@@ -961,6 +1037,7 @@
         <div class="display-group" title="Layout Style">
           <button type="button" class="disp-btn" id="layoutBookBtn" onclick="setDisplayPref('layout', 'book')">📖 Book</button>
           <button type="button" class="disp-btn" id="layoutCardsBtn" onclick="setDisplayPref('layout', 'cards')">🃏 Cards</button>
+          <button type="button" class="disp-btn" id="layoutSingleBtn" onclick="setDisplayPref('layout', 'single')" title="Show one paragraph at a time">📄 1 Para</button>
         </div>
         <div class="display-group" title="Font Family">
           <select id="fontSelect" onchange="setDisplayPref('font', this.value)">
@@ -992,6 +1069,7 @@
            onblur="exitRawEditMode()"
            oninput="onStoryInput()"></div>
       <div id="storyCards"></div>
+      <div id="storySingle"></div>
 
       <div class="composer-box">
         <div class="md-toolbar">
@@ -1378,9 +1456,11 @@
 
   const DISPLAY_KEY = "storyforge_display_prefs_v1";
   const storyCardsEl = document.getElementById("storyCards");
+  const storySingleEl = document.getElementById("storySingle");
   const displayBarEl = document.getElementById("displayBar");
   let activeAbortController = null;
   let isStreamingNow = false;
+  let singleParaIndex = -1;
   let displayPrefs = { layout: "book", font: "serif", size: 17, lh: 1.8, dialogue: true, indent: false };
 
   function loadDisplayPrefs() {
@@ -1427,7 +1507,7 @@
     const sizeVal = (displayPrefs.size || 17) + "px";
     const lhVal = String(displayPrefs.lh || 1.8);
 
-    [storyLog, storyCardsEl].forEach(el => {
+    [storyLog, storyCardsEl, storySingleEl].forEach(el => {
       if (!el) return;
       el.style.setProperty("--story-font", fontVal);
       el.style.setProperty("--story-size", sizeVal);
@@ -1437,19 +1517,23 @@
     });
 
     const isCards = displayPrefs.layout === "cards" && !forceRawLock;
-    if (storyLog) storyLog.style.display = isCards ? "none" : "block";
+    const isSingle = displayPrefs.layout === "single" && !forceRawLock;
+    if (storyLog) storyLog.style.display = (isCards || isSingle) ? "none" : "block";
     if (storyCardsEl) storyCardsEl.style.display = isCards ? "flex" : "none";
+    if (storySingleEl) storySingleEl.style.display = isSingle ? "flex" : "none";
 
     const bookBtn = document.getElementById("layoutBookBtn");
     const cardsBtn = document.getElementById("layoutCardsBtn");
+    const singleBtn = document.getElementById("layoutSingleBtn");
     const fontSel = document.getElementById("fontSelect");
     const sizeLbl = document.getElementById("fontSizeLabel");
     const lhSel = document.getElementById("lhSelect");
     const dlgBtn = document.getElementById("dialogueToggleBtn");
     const indBtn = document.getElementById("indentToggleBtn");
 
-    if (bookBtn) bookBtn.classList.toggle("active", displayPrefs.layout !== "cards");
+    if (bookBtn) bookBtn.classList.toggle("active", displayPrefs.layout !== "cards" && displayPrefs.layout !== "single");
     if (cardsBtn) cardsBtn.classList.toggle("active", displayPrefs.layout === "cards");
+    if (singleBtn) singleBtn.classList.toggle("active", displayPrefs.layout === "single");
     if (fontSel) fontSel.value = displayPrefs.font || "serif";
     if (sizeLbl) sizeLbl.textContent = sizeVal;
     if (lhSel) lhSel.value = lhVal;
@@ -1457,6 +1541,7 @@
     if (indBtn) indBtn.classList.toggle("active", !!displayPrefs.indent);
 
     if (isCards) renderCardsView();
+    if (isSingle) renderSingleView();
   }
 
   function getStoryBlocks() {
@@ -1545,9 +1630,154 @@
     }
     if (displayPrefs.layout === "cards" && !forceRawLock) {
       renderCardsView();
+    } else if (displayPrefs.layout === "single" && !forceRawLock) {
+      if (isStreamingNow) singleParaIndex = -1;
+      renderSingleView();
     }
     updateWordCount(skipSync);
   }
+
+  function renderSingleView() {
+    if (!storySingleEl) return;
+    const blocks = getStoryBlocks();
+    if (blocks.length === 0) {
+      singleParaIndex = -1;
+      storySingleEl.innerHTML = `
+        <div class="single-para-top"><span>Paragraph 0 of 0</span></div>
+        <div class="single-para-body"><div class="single-para-empty">Your story begins here. Load a preset, set up your world and cast, or write your first beat below...</div></div>
+        <div class="single-para-nav">
+          <div class="single-para-nav-group">
+            <button type="button" class="icon-btn" disabled>◀ Prev</button>
+          </div>
+          <span class="single-para-counter">0 / 0</span>
+          <div class="single-para-nav-group">
+            <button type="button" class="icon-btn" disabled>Next ▶</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (singleParaIndex < 0 || singleParaIndex >= blocks.length) {
+      singleParaIndex = blocks.length - 1;
+    }
+    const idx = singleParaIndex;
+    const isLast = idx === blocks.length - 1;
+    const isFirst = idx === 0;
+    const isCursor = isStreamingNow && isLast;
+
+    storySingleEl.innerHTML = `
+      <div class="single-para-top">
+        <span>Paragraph ${idx + 1} of ${blocks.length}</span>
+        <div class="story-card-actions">
+          <button type="button" class="icon-btn" onclick="editSinglePara()" title="Edit this paragraph"${isStreamingNow ? " disabled" : ""}>✏️</button>
+          <button type="button" class="icon-btn danger" onclick="deleteSinglePara()" title="Delete this paragraph"${isStreamingNow ? " disabled" : ""}>🗑️</button>
+        </div>
+      </div>
+      <div class="single-para-body${isCursor ? " streaming-cursor" : ""}" id="singleParaBody">${markdownToHtml(blocks[idx])}</div>
+      <div class="single-para-nav">
+        <div class="single-para-nav-group">
+          <button type="button" class="icon-btn" onclick="jumpSinglePara('first')"${isFirst ? " disabled" : ""} title="First paragraph">⏮</button>
+          <button type="button" class="icon-btn" onclick="stepSinglePara(-1)"${isFirst ? " disabled" : ""}>◀ Prev</button>
+        </div>
+        <span class="single-para-counter">${idx + 1} / ${blocks.length}</span>
+        <div class="single-para-nav-group">
+          <button type="button" class="icon-btn" onclick="stepSinglePara(1)"${isLast ? " disabled" : ""}>Next ▶</button>
+          <button type="button" class="icon-btn" onclick="jumpSinglePara('last')"${isLast ? " disabled" : ""} title="Latest paragraph">⏭</button>
+        </div>
+      </div>
+    `;
+    const bodyEl = document.getElementById("singleParaBody");
+    if (bodyEl && isStreamingNow) bodyEl.scrollTop = bodyEl.scrollHeight;
+  }
+
+  function stepSinglePara(delta) {
+    const blocks = getStoryBlocks();
+    if (blocks.length === 0) return;
+    if (singleParaIndex < 0) singleParaIndex = blocks.length - 1;
+    singleParaIndex = Math.max(0, Math.min(blocks.length - 1, singleParaIndex + delta));
+    renderSingleView();
+  }
+
+  function jumpSinglePara(where) {
+    const blocks = getStoryBlocks();
+    if (blocks.length === 0) return;
+    singleParaIndex = where === "first" ? 0 : blocks.length - 1;
+    renderSingleView();
+  }
+
+  function editSinglePara() {
+    if (isStreamingNow) return;
+    const blocks = getStoryBlocks();
+    if (blocks.length === 0) return;
+    const idx = singleParaIndex < 0 ? blocks.length - 1 : Math.min(singleParaIndex, blocks.length - 1);
+    const body = document.getElementById("singleParaBody");
+    if (!body) return;
+    body.innerHTML = `
+      <textarea class="story-card-edit-area" id="singleEditArea" style="min-height:160px;">${escapeHtml(blocks[idx])}</textarea>
+      <div class="story-card-edit-btns">
+        <button type="button" class="icon-btn" onclick="renderSingleView()">Cancel</button>
+        <button type="button" class="icon-btn primary" onclick="saveSinglePara()">Save</button>
+      </div>
+    `;
+    const ta = document.getElementById("singleEditArea");
+    if (ta) ta.focus();
+  }
+
+  function saveSinglePara() {
+    const ta = document.getElementById("singleEditArea");
+    if (!ta) return;
+    const blocks = getStoryBlocks();
+    const idx = singleParaIndex < 0 ? blocks.length - 1 : Math.min(singleParaIndex, blocks.length - 1);
+    saveSnapshot();
+    const newText = ta.value.trim();
+    if (newText) blocks[idx] = newText;
+    else {
+      blocks.splice(idx, 1);
+      singleParaIndex = Math.max(0, idx - 1);
+    }
+    setStoryMarkdown(blocks.join("\n\n"));
+  }
+
+  function deleteSinglePara() {
+    if (isStreamingNow) return;
+    const blocks = getStoryBlocks();
+    if (blocks.length === 0) return;
+    const idx = singleParaIndex < 0 ? blocks.length - 1 : Math.min(singleParaIndex, blocks.length - 1);
+    saveSnapshot();
+    blocks.splice(idx, 1);
+    singleParaIndex = Math.max(0, idx - 1);
+    setStoryMarkdown(blocks.join("\n\n"));
+  }
+
+  // Swipe navigation on mobile for 1 Para mode
+  if (storySingleEl) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    storySingleEl.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    storySingleEl.addEventListener("touchend", (e) => {
+      if (isStreamingNow || !e.changedTouches.length) return;
+      if (document.getElementById("singleEditArea")) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        stepSinglePara(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  }
+
+  // Left/Right arrow keys for 1 Para mode on desktop
+  document.addEventListener("keydown", (e) => {
+    if (displayPrefs.layout !== "single" || forceRawLock || isStreamingNow) return;
+    const tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(tag) || (document.activeElement && document.activeElement.isContentEditable)) return;
+    if (e.key === "ArrowLeft") stepSinglePara(-1);
+    else if (e.key === "ArrowRight") stepSinglePara(1);
+  });
 
   function enterRawEditMode() {
     if (!storyLog || isRawMode) return;
@@ -1791,6 +2021,7 @@
     preLastAiSnapshot = (s.preLastAiSnapshot !== undefined ? s.preLastAiSnapshot : null);
     renderCharacters();
     refreshSpeakerDropdown();
+    singleParaIndex = -1;
     setStoryMarkdown(s.story || "", true);
     if (undoBtn) undoBtn.disabled = historyStack.length === 0;
     if (retryBtn) retryBtn.disabled = preLastAiSnapshot === null;
@@ -2455,6 +2686,7 @@ ${recentContext || "(Begin the opening scene based on the Setting, Plot, and Cha
 
     const baseStory = rawMarkdown;
     const sep = baseStory.trim().length > 0 ? "\n\n" : "";
+    singleParaIndex = -1;
     isStreamingNow = true;
     activeAbortController = new AbortController();
 
@@ -2668,6 +2900,12 @@ ${recentContext || "(Begin the opening scene based on the Setting, Plot, and Cha
     saveStoryCard,
     deleteStoryCard,
     renderCardsView,
+    renderSingleView,
+    stepSinglePara,
+    jumpSinglePara,
+    editSinglePara,
+    saveSinglePara,
+    deleteSinglePara,
     enterRawEditMode,
     exitRawEditMode,
     onStoryInput,
